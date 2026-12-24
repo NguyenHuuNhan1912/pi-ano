@@ -1,0 +1,145 @@
+.piano-keyboard {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  /* Fingers play here; the page must not scroll or zoom underneath them. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.piano-key {
+  --light: transparent;
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  transform-origin: top;
+  transition: transform 70ms ease-out, background-color 90ms ease-out, box-shadow 90ms ease-out;
+}
+.piano-key > * {
+  pointer-events: none;
+}
+
+.piano-key-white {
+  height: 100%;
+  padding-bottom: 10px;
+  border-radius: 0 0 7px 7px;
+  background-color: var(--key-white);
+  background-image: linear-gradient(to bottom, rgb(0 0 0 / 0.16), transparent 14%, transparent 90%, rgb(0 0 0 / 0.07));
+  box-shadow: inset -1px 0 0 var(--key-seam), inset 0 -5px 0 var(--key-lip);
+}
+.piano-key-black {
+  z-index: 1;
+  height: 62%;
+  padding-bottom: 9px;
+  border-radius: 0 0 5px 5px;
+  background-color: var(--key-black);
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.03), rgb(255 255 255 / 0.11) 86%, rgb(255 255 255 / 0.02) 90%);
+  box-shadow: 0 5px 7px rgb(0 0 0 / 0.38), inset 0 0 0 1px rgb(255 255 255 / 0.05);
+}
+
+.piano-key-white[data-down] {
+  transform: perspective(700px) rotateX(-3deg);
+  box-shadow: inset -1px 0 0 var(--key-seam), inset 0 -2px 0 var(--key-lip);
+}
+.piano-key-black[data-down] {
+  transform: scaleY(0.97);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.4);
+}
+
+.piano-key[data-light="pressed"],
+.piano-key[data-light="right"] {
+  background-color: var(--hand-right);
+}
+.piano-key[data-light="left"] {
+  background-color: var(--hand-left);
+}
+.piano-key[data-light="correct"] {
+  background-color: var(--note-hit);
+}
+.piano-key[data-light="wrong"] {
+  background-color: var(--danger);
+}
+
+/* What to play next: a tint and a bright edge, clearly not a pressed key. */
+.piano-key[data-light="next-right"] {
+  --light: var(--hand-right);
+}
+.piano-key[data-light="next-left"] {
+  --light: var(--hand-left);
+}
+.piano-key[data-light^="next"] {
+  background-color: color-mix(in oklab, var(--light) 38%, var(--key-white));
+  box-shadow: inset 0 0 0 2px var(--light), inset 0 -8px 0 var(--light);
+}
+.piano-key-black[data-light^="next"] {
+  background-color: color-mix(in oklab, var(--light) 45%, var(--key-black));
+}
+
+.piano-key-label {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--key-label);
+}
+.piano-key-hint {
+  display: grid;
+  place-items: center;
+  width: min(22px, calc(100% - 3px));
+  height: 22px;
+  border-radius: 5px;
+  font: 700 12px/1 var(--font-sans);
+  color: #fafafa;
+  background: #27272a;
+}
+.piano-key-black .piano-key-hint {
+  width: min(18px, calc(100% - 1px));
+  height: 20px;
+  font-size: 11px;
+  color: #18181b;
+  background: #e4e4e7;
+}
+/* Shift sits on top of its letter, as narrow keys have no room beside it. */
+.piano-key-hint-shift {
+  align-content: center;
+  height: 32px;
+  line-height: 1.15;
+  opacity: 0.62;
+}
+.piano-key-hint-mark {
+  font-size: 20px;
+  line-height: 10px;
+  translate: 0 -4px;
+}
+.piano-key-black .piano-key-hint-shift {
+  height: 28px;
+}
+.piano-key[data-light] .piano-key-hint-shift {
+  opacity: 1;
+}
+.piano-key-finger {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--note-ink);
+  background: var(--light);
+}
+.piano-key[data-light]:not([data-light^="next"]) .piano-key-label {
+  color: #09090b;
+}
+/* Touch screens have no use for computer-key hints. */
+@media (hover: none) and (pointer: coarse) {
+  .piano-key-hint {
+    display: none;
+  }
+}

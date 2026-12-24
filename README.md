@@ -1,87 +1,65 @@
-# Welcome to React Router!
+# Pi-Ano
 
-A modern, production-ready template for building full-stack React applications using React Router.
+An interactive piano for the browser: pick a song, watch the notes fall, and play along with a mouse, touch or computer keyboard. It runs entirely in the browser. There is no backend; progress is kept in LocalStorage.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Commands
 
-## Features
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server on http://localhost:5173 |
+| `npm run build` | Static build in `build/client` |
+| `npm start` | Serves that build on port 3000 |
+| `npm run typecheck` | Route type generation and TypeScript |
+| `npm test` | Unit tests |
+| `npm run songs:build` | Compiles scores and rebuilds the song catalog (needs Node 22.18+) |
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+The app is a single-page app (`ssr: false`), so any static host works as long as unknown paths fall back to `index.html`. The `Dockerfile` does this with nginx, on port 80.
 
-## Getting Started
+## Playing
 
-### Installation
+- Every computer key has its own note. `Z X C … /` then `Q W E … ]` are the white keys from C3 to C6, with the black keys on the rows above them. Shift reaches one octave further out on each side.
+- The simpler one-row layout (`A S D F G H J K L ;`, arrows change octave) is in the settings.
+- Space plays and pauses.
+- **Watch** plays the song. **Learn** waits for each note. **Practice** scores your timing: a note counts if you press it within 180 ms of its moment.
+- How long you hold a key is not scored.
+- **Letter sheet** in the player lists every key of a song in order. Lyrics can be pasted in; one syllable goes under each note, skipping notes marked `wordless` (`_` in the score notation).
+- **Free play** (`/free-play`) is an open piano with a metronome. A song's letter sheet can be kept open above the keys. Space records what you play; a saved recording becomes a song under My songs.
 
-Install the dependencies:
-
-```bash
-npm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
-npm run dev
-```
-
-Your application will be available at `http://localhost:5173`.
-
-## Building for Production
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
+## How it fits together
 
 ```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
+app/
+  data/songs/          one JSON file per song, plus the generated catalog.json
+  features/
+    audio/             the only AudioContext, instruments and samples
+    playback/          PlaybackEngine (clock and scheduling) and previews
+    practice/          PlayerController, NoteMatcher, session recording
+    piano/             keyboard layout, key mapping, per-key visual state
+    free-play/         open piano: recording, replay, metronome
+    import/            MIDI files to songs
+    songs/             Zod schema and songService
+  services/            LocalStorage access, validated on every read
+  stores/              Zustand stores for low-frequency UI state
+  components/, routes/ UI
+scripts/               score notation, fingering and cover generation
 ```
 
-## Styling
+Song position is always derived from the audio clock. Audio is scheduled slightly ahead; the canvas, keys and progress bar read `getPosition()` once per frame and bypass React rendering.
 
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
+## Adding a song
 
----
+Either write a score in `scripts/scores/` (see `scripts/score.ts` for the notation; bar lengths are checked), or put a JSON file that matches `app/features/songs/song-schema.ts` in `app/data/songs/`. Then run `npm run songs:build`.
 
-Built with ❤️ using React Router.
+## Importing MIDI
+
+The **Nhập file MIDI / Import MIDI file** button on the Songs page turns a `.mid` file into a song. It is parsed in the browser and kept in LocalStorage; drums are ignored and a single piano track is split between the hands. See `app/features/import/`.
+
+## Credits
+
+- Piano samples: [Salamander Grand Piano V3](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- Songs are public-domain works in simplified arrangements, or originals written for this app.
+- Exception: "Sóng Gió" and "Bạc Phận" (Jack, K-ICM) are under copyright and included for personal practice. Get permission or remove them before publishing the app; `scripts/scores/song-gio.ts` and `bac-phan.ts` list the files.
+
+## Languages
+
+Vietnamese (default) and English. Interface text lives in `app/i18n/vi.ts` and `en.ts`; `en.ts` must match the shape of `vi.ts`, so a missing translation fails the type check. Text in data files is either one string or `{ "vi": …, "en": … }`.

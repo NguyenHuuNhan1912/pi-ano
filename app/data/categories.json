@@ -1,0 +1,8 @@
+[
+  { "slug": "classical", "name": { "vi": "Cổ điển", "en": "Classical" }, "description": { "vi": "Bach, Beethoven và những giai điệu đã sống qua nhiều thế kỷ.", "en": "Bach, Beethoven and melodies that have outlived centuries." } },
+  { "slug": "anime", "name": "Anime", "description": { "vi": "Lời dạo đầu man mác, điệp khúc mở bừng.", "en": "Wistful verses and choruses that open wide." } },
+  { "slug": "pop", "name": "Pop", "description": { "vi": "Bốn hợp âm, một nhịp điệu và giai điệu nghe là nhớ.", "en": "Four chords, a groove and a tune that stays with you." } },
+  { "slug": "movie-soundtracks", "name": { "vi": "Nhạc phim", "en": "Movie Soundtracks" }, "description": { "vi": "Những bản nhạc dâng lên chậm rãi, dành cho màn ảnh rộng.", "en": "Slow-building cues made for a big screen." } },
+  { "slug": "vietnamese", "name": { "vi": "Việt Nam", "en": "Vietnamese" }, "description": { "vi": "Giai điệu trên thang âm ngũ cung của dân ca Việt Nam.", "en": "Melodies on the five-note scales of Vietnamese folk song." } },
+  { "slug": "beginner", "name": { "vi": "Người mới", "en": "Beginner" }, "description": { "vi": "Những bài ngắn, dễ chơi cho các buổi tập đầu tiên.", "en": "Short, friendly pieces for your very first sessions." } }
+]

@@ -1,0 +1,836 @@
+[
+  {
+    "id": "bac-phan",
+    "slug": "bac-phan",
+    "title": "Bạc Phận",
+    "artist": "Jack, K-ICM",
+    "description": {
+      "vi": "Bản piano hai tay chép từ phổ nhạc: tay phải giữ giai điệu, tay trái rải hợp âm. Đoạn điệp khúc cuối lên nửa cung.",
+      "en": "A two-hand piano version from the sheet: melody on the right, broken chords on the left. The last chorus moves up a semitone."
+    },
+    "cover": "/covers/bac-phan.svg",
+    "category": "pop",
+    "difficulty": "intermediate",
+    "duration": 291.429,
+    "bpm": 98,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 1358,
+    "sections": [
+      {
+        "name": {
+          "vi": "Dạo đầu",
+          "en": "Intro"
+        },
+        "startTime": 0,
+        "endTime": 22.041
+      },
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "First verse"
+        },
+        "startTime": 22.041,
+        "endTime": 58.776
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 58.776,
+        "endTime": 100.408
+      },
+      {
+        "name": {
+          "vi": "Giang tấu",
+          "en": "Interlude"
+        },
+        "startTime": 100.408,
+        "endTime": 122.449
+      },
+      {
+        "name": {
+          "vi": "Chuyển đoạn",
+          "en": "Bridge"
+        },
+        "startTime": 122.449,
+        "endTime": 181.224
+      },
+      {
+        "name": {
+          "vi": "Lời hai",
+          "en": "Second verse"
+        },
+        "startTime": 181.224,
+        "endTime": 200.816
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc 2",
+          "en": "Chorus 2"
+        },
+        "startTime": 200.816,
+        "endTime": 242.449
+      },
+      {
+        "name": {
+          "vi": "Nhắc lại đoạn dạo",
+          "en": "Intro again"
+        },
+        "startTime": 242.449,
+        "endTime": 259.592
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc cuối",
+          "en": "Last chorus"
+        },
+        "startTime": 259.592,
+        "endTime": 281.633
+      },
+      {
+        "name": {
+          "vi": "Đoạn kết",
+          "en": "Ending"
+        },
+        "startTime": 281.633,
+        "endTime": 291.429
+      }
+    ]
+  },
+  {
+    "id": "ben-song-chieu",
+    "slug": "ben-song-chieu",
+    "title": "Bến Sông Chiều",
+    "artist": {
+      "vi": "Sáng tác của Pi-Ano",
+      "en": "Pi-Ano Original"
+    },
+    "description": {
+      "vi": "Giai điệu tự sáng tác trên thang âm ngũ cung thường gặp trong dân ca Việt Nam. Thong thả như chuyến đò sang sông.",
+      "en": "“Riverbank at Dusk”, an original melody on the five-note scale heard in Vietnamese folk songs. Unhurried, like a ferry crossing."
+    },
+    "cover": "/covers/ben-song-chieu.svg",
+    "category": "vietnamese",
+    "difficulty": "beginner",
+    "duration": 75.789,
+    "bpm": 76,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": true,
+    "popular": true,
+    "totalNotes": 209,
+    "sections": [
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "First verse"
+        },
+        "startTime": 0,
+        "endTime": 25.263
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Refrain"
+        },
+        "startTime": 25.263,
+        "endTime": 50.526
+      },
+      {
+        "name": {
+          "vi": "Lời cuối",
+          "en": "Last verse"
+        },
+        "startTime": 50.526,
+        "endTime": 75.789
+      }
+    ]
+  },
+  {
+    "id": "canon-in-d",
+    "slug": "canon-in-d",
+    "title": "Canon in D",
+    "artist": "Johann Pachelbel",
+    "description": {
+      "vi": "Tám nốt trầm lặp lại từ đầu đến cuối, còn giai điệu nhanh dần từ nốt trắng đến nốt móc kép. Hãy học từng biến tấu một.",
+      "en": "Eight bass notes repeat from start to finish while the melody grows from half notes to sixteenths. Learn it one variation at a time."
+    },
+    "cover": "/covers/canon-in-d.svg",
+    "category": "classical",
+    "difficulty": "advanced",
+    "duration": 96.667,
+    "bpm": 72,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": true,
+    "popular": true,
+    "totalNotes": 406,
+    "sections": [
+      {
+        "name": {
+          "vi": "Nốt trắng",
+          "en": "Half notes"
+        },
+        "startTime": 0,
+        "endTime": 13.333
+      },
+      {
+        "name": {
+          "vi": "Bè quãng ba",
+          "en": "In thirds"
+        },
+        "startTime": 13.333,
+        "endTime": 26.667
+      },
+      {
+        "name": {
+          "vi": "Nốt đen",
+          "en": "Quarter notes"
+        },
+        "startTime": 26.667,
+        "endTime": 40
+      },
+      {
+        "name": {
+          "vi": "Nốt móc đơn",
+          "en": "Eighth notes"
+        },
+        "startTime": 40,
+        "endTime": 66.667
+      },
+      {
+        "name": {
+          "vi": "Nốt móc kép",
+          "en": "Sixteenths"
+        },
+        "startTime": 66.667,
+        "endTime": 80
+      },
+      {
+        "name": {
+          "vi": "Kết",
+          "en": "Ending"
+        },
+        "startTime": 80,
+        "endTime": 96.667
+      }
+    ]
+  },
+  {
+    "id": "city-after-rain",
+    "slug": "city-after-rain",
+    "title": "City After Rain",
+    "artist": {
+      "vi": "Sáng tác của Pi-Ano",
+      "en": "Pi-Ano Original"
+    },
+    "description": {
+      "vi": "Bản pop tự sáng tác trên bốn hợp âm quen thuộc của vô số bài hit. Tay phải vào lệch phách một chút, nên hãy đếm nhịp theo.",
+      "en": "An original pop tune on the four chords behind a thousand hits. The right hand sings just off the beat, so count along."
+    },
+    "cover": "/covers/city-after-rain.svg",
+    "category": "pop",
+    "difficulty": "intermediate",
+    "duration": 80,
+    "bpm": 96,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": true,
+    "popular": false,
+    "totalNotes": 267,
+    "sections": [
+      {
+        "name": {
+          "vi": "Phiên khúc",
+          "en": "Verse"
+        },
+        "startTime": 0,
+        "endTime": 20
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 20,
+        "endTime": 40
+      },
+      {
+        "name": {
+          "vi": "Phiên khúc hai",
+          "en": "Second verse"
+        },
+        "startTime": 40,
+        "endTime": 60
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc cuối",
+          "en": "Last chorus"
+        },
+        "startTime": 60,
+        "endTime": 80
+      }
+    ]
+  },
+  {
+    "id": "fur-elise",
+    "slug": "fur-elise",
+    "title": "Für Elise",
+    "artist": "Ludwig van Beethoven",
+    "description": {
+      "vi": "Chủ đề mở đầu và đoạn chen thứ nhất của bản Bagatelle giọng La thứ. Hai tay chuyền nhau một dòng nhạc nên ít khi cùng bận.",
+      "en": "The opening theme and first episode of the Bagatelle in A minor. The hands pass one line back and forth, so they are rarely busy at the same time."
+    },
+    "cover": "/covers/fur-elise.svg",
+    "category": "classical",
+    "difficulty": "intermediate",
+    "duration": 56.25,
+    "bpm": 72,
+    "timeSignature": [
+      3,
+      8
+    ],
+    "featured": true,
+    "popular": true,
+    "totalNotes": 278,
+    "sections": [
+      {
+        "name": {
+          "vi": "Chủ đề",
+          "en": "Theme"
+        },
+        "startTime": 0,
+        "endTime": 21.25
+      },
+      {
+        "name": {
+          "vi": "Đoạn chen",
+          "en": "Episode"
+        },
+        "startTime": 21.25,
+        "endTime": 28.75
+      },
+      {
+        "name": {
+          "vi": "Chủ đề trở lại",
+          "en": "Theme returns"
+        },
+        "startTime": 28.75,
+        "endTime": 38.75
+      },
+      {
+        "name": {
+          "vi": "Đoạn chen, lặp lại",
+          "en": "Episode, repeat"
+        },
+        "startTime": 38.75,
+        "endTime": 46.25
+      },
+      {
+        "name": {
+          "vi": "Chủ đề lần cuối",
+          "en": "Last theme"
+        },
+        "startTime": 46.25,
+        "endTime": 56.25
+      }
+    ]
+  },
+  {
+    "id": "greensleeves",
+    "slug": "greensleeves",
+    "title": "Greensleeves",
+    "artist": {
+      "vi": "Dân ca Anh",
+      "en": "Traditional English"
+    },
+    "description": {
+      "vi": "Bản ballad thế kỷ 16 đung đưa nhẹ theo nhịp 6/8. Tay trái cuộn như sóng, giai điệu lướt bên trên.",
+      "en": "A sixteenth-century ballad that rocks gently in six-eight. The left hand rolls like waves; the melody floats above it."
+    },
+    "cover": "/covers/greensleeves.svg",
+    "category": "classical",
+    "difficulty": "intermediate",
+    "duration": 64.565,
+    "bpm": 92,
+    "timeSignature": [
+      6,
+      8
+    ],
+    "featured": false,
+    "popular": false,
+    "totalNotes": 330,
+    "sections": [
+      {
+        "name": {
+          "vi": "Phiên khúc",
+          "en": "Verse"
+        },
+        "startTime": 0,
+        "endTime": 17.609
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 17.609,
+        "endTime": 33.261
+      },
+      {
+        "name": {
+          "vi": "Phiên khúc, lặp lại",
+          "en": "Verse, repeat"
+        },
+        "startTime": 33.261,
+        "endTime": 48.913
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc cuối",
+          "en": "Last chorus"
+        },
+        "startTime": 48.913,
+        "endTime": 64.565
+      }
+    ]
+  },
+  {
+    "id": "jingle-bells",
+    "slug": "jingle-bells",
+    "title": "Jingle Bells",
+    "artist": "James Lord Pierpont",
+    "description": {
+      "vi": "Ra đời năm 1857 mà đến giờ nghe vẫn khó ngồi yên. Phiên khúc và điệp khúc chỉ dựa trên ba thế bấm tay trái.",
+      "en": "Written in 1857 and still impossible to sit still through. Verse and chorus over three steady bass shapes."
+    },
+    "cover": "/covers/jingle-bells.svg",
+    "category": "beginner",
+    "difficulty": "beginner",
+    "duration": 50.526,
+    "bpm": 152,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 162,
+    "sections": [
+      {
+        "name": {
+          "vi": "Phiên khúc",
+          "en": "Verse"
+        },
+        "startTime": 0,
+        "endTime": 25.263
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 25.263,
+        "endTime": 50.526
+      }
+    ]
+  },
+  {
+    "id": "ode-to-joy",
+    "slug": "ode-to-joy",
+    "title": "Ode to Joy",
+    "artist": "Ludwig van Beethoven",
+    "description": {
+      "vi": "Chủ đề trong Giao hưởng số 9. Giai điệu gần như chỉ đi từng bước liền kề, nên các ngón tay hiếm khi phải di chuyển xa.",
+      "en": "The theme from the Ninth Symphony. The melody moves almost entirely by step, so your fingers rarely leave home."
+    },
+    "cover": "/covers/ode-to-joy.svg",
+    "category": "classical",
+    "difficulty": "beginner",
+    "duration": 35.556,
+    "bpm": 108,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 110,
+    "sections": [
+      {
+        "name": {
+          "vi": "Chủ đề",
+          "en": "Theme"
+        },
+        "startTime": 0,
+        "endTime": 17.778
+      },
+      {
+        "name": {
+          "vi": "Đoạn chuyển",
+          "en": "Bridge"
+        },
+        "startTime": 17.778,
+        "endTime": 26.667
+      },
+      {
+        "name": {
+          "vi": "Chủ đề trở lại",
+          "en": "Theme returns"
+        },
+        "startTime": 26.667,
+        "endTime": 35.556
+      }
+    ]
+  },
+  {
+    "id": "paper-lanterns",
+    "slug": "paper-lanterns",
+    "title": "Paper Lanterns",
+    "artist": {
+      "vi": "Sáng tác của Pi-Ano",
+      "en": "Pi-Ano Original"
+    },
+    "description": {
+      "vi": "Bản ballad tự sáng tác theo tinh thần nhạc kết phim anime: phiên khúc man mác, rồi điệp khúc mở ra như bầu trời đêm.",
+      "en": "An original ballad in the spirit of an anime ending theme: a wistful verse, then a chorus that opens up like a night sky."
+    },
+    "cover": "/covers/paper-lanterns.svg",
+    "category": "anime",
+    "difficulty": "intermediate",
+    "duration": 91.429,
+    "bpm": 84,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": true,
+    "popular": false,
+    "totalNotes": 372,
+    "sections": [
+      {
+        "name": {
+          "vi": "Phiên khúc",
+          "en": "Verse"
+        },
+        "startTime": 0,
+        "endTime": 22.857
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 22.857,
+        "endTime": 45.714
+      },
+      {
+        "name": {
+          "vi": "Phiên khúc, lặp lại",
+          "en": "Verse, repeat"
+        },
+        "startTime": 45.714,
+        "endTime": 68.571
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc cuối",
+          "en": "Last chorus"
+        },
+        "startTime": 68.571,
+        "endTime": 91.429
+      }
+    ]
+  },
+  {
+    "id": "prelude-in-c",
+    "slug": "prelude-in-c",
+    "title": "Prelude in C Major, BWV 846",
+    "artist": "Johann Sebastian Bach",
+    "description": {
+      "vi": "Một mẫu hình, ba mươi lăm ô nhịp và đủ mọi sắc thái của hòa âm. Hãy giữ nhịp thật đều và để các hợp âm tự lên tiếng.",
+      "en": "One figure, thirty-five bars, and every colour harmony has to offer. Keep it even and let the chords do the talking."
+    },
+    "cover": "/covers/prelude-in-c.svg",
+    "category": "classical",
+    "difficulty": "advanced",
+    "duration": 121.739,
+    "bpm": 69,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": true,
+    "popular": false,
+    "totalNotes": 549,
+    "sections": [
+      {
+        "name": {
+          "vi": "Mở đầu",
+          "en": "Opening"
+        },
+        "startTime": 0,
+        "endTime": 38.261
+      },
+      {
+        "name": {
+          "vi": "Đi xuống",
+          "en": "Descent"
+        },
+        "startTime": 38.261,
+        "endTime": 66.087
+      },
+      {
+        "name": {
+          "vi": "Căng dần",
+          "en": "Tension"
+        },
+        "startTime": 66.087,
+        "endTime": 107.826
+      },
+      {
+        "name": {
+          "vi": "Giải quyết",
+          "en": "Resolution"
+        },
+        "startTime": 107.826,
+        "endTime": 121.739
+      }
+    ]
+  },
+  {
+    "id": "song-gio",
+    "slug": "song-gio",
+    "title": "Sóng Gió",
+    "artist": "Jack, K-ICM",
+    "description": {
+      "vi": "Giai điệu chép từ bản phổ, kèm phần đệm tay trái đơn giản do Pi-Ano soạn.",
+      "en": "The melody follows the lead sheet, with a simple left hand arranged for Pi-Ano."
+    },
+    "cover": "/covers/song-gio.svg",
+    "category": "pop",
+    "difficulty": "intermediate",
+    "duration": 240,
+    "bpm": 90,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 679,
+    "sections": [
+      {
+        "name": {
+          "vi": "Dạo đầu",
+          "en": "Intro"
+        },
+        "startTime": 0,
+        "endTime": 24
+      },
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "First verse"
+        },
+        "startTime": 24,
+        "endTime": 45.333
+      },
+      {
+        "name": {
+          "vi": "Dẫn vào điệp khúc",
+          "en": "Pre-chorus"
+        },
+        "startTime": 45.333,
+        "endTime": 85.333
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 85.333,
+        "endTime": 106.667
+      },
+      {
+        "name": {
+          "vi": "Giang tấu",
+          "en": "Interlude"
+        },
+        "startTime": 106.667,
+        "endTime": 125.333
+      },
+      {
+        "name": {
+          "vi": "Lời hai",
+          "en": "Second verse"
+        },
+        "startTime": 125.333,
+        "endTime": 149.333
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc 2",
+          "en": "Chorus 2"
+        },
+        "startTime": 149.333,
+        "endTime": 170.667
+      },
+      {
+        "name": {
+          "vi": "Chuyển đoạn",
+          "en": "Bridge"
+        },
+        "startTime": 170.667,
+        "endTime": 194.667
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc 3",
+          "en": "Chorus 3"
+        },
+        "startTime": 194.667,
+        "endTime": 216
+      },
+      {
+        "name": {
+          "vi": "Đoạn kết",
+          "en": "Outro"
+        },
+        "startTime": 216,
+        "endTime": 240
+      }
+    ]
+  },
+  {
+    "id": "the-last-horizon",
+    "slug": "the-last-horizon",
+    "title": "The Last Horizon",
+    "artist": {
+      "vi": "Sáng tác của Pi-Ano",
+      "en": "Pi-Ano Original"
+    },
+    "description": {
+      "vi": "Bản nhạc phim tự sáng tác giọng Rê thứ. Chuỗi móc kép dâng dần dưới chủ đề chậm, cho đến khi chủ đề trở lại bằng quãng tám.",
+      "en": "An original film cue in D minor. Rolling sixteenths build under a slow theme until it returns in full octaves."
+    },
+    "cover": "/covers/the-last-horizon.svg",
+    "category": "movie-soundtracks",
+    "difficulty": "advanced",
+    "duration": 105,
+    "bpm": 80,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": true,
+    "popular": false,
+    "totalNotes": 678,
+    "sections": [
+      {
+        "name": {
+          "vi": "Dạo đầu",
+          "en": "Intro"
+        },
+        "startTime": 0,
+        "endTime": 6
+      },
+      {
+        "name": {
+          "vi": "Chủ đề",
+          "en": "Theme"
+        },
+        "startTime": 6,
+        "endTime": 30
+      },
+      {
+        "name": {
+          "vi": "Chủ đề quãng tám",
+          "en": "Theme in octaves"
+        },
+        "startTime": 30,
+        "endTime": 54
+      },
+      {
+        "name": {
+          "vi": "Đoạn chuyển",
+          "en": "Bridge"
+        },
+        "startTime": 54,
+        "endTime": 78
+      },
+      {
+        "name": {
+          "vi": "Cao trào",
+          "en": "Finale"
+        },
+        "startTime": 78,
+        "endTime": 105
+      }
+    ]
+  },
+  {
+    "id": "twinkle-twinkle",
+    "slug": "twinkle-twinkle",
+    "title": "Twinkle, Twinkle, Little Star",
+    "artist": {
+      "vi": "Dân gian",
+      "en": "Traditional"
+    },
+    "description": {
+      "vi": "Sáu nốt, một thế tay và giai điệu bạn đã thuộc lòng. Không có bài đầu tiên nào hợp hơn.",
+      "en": "Six notes, one hand position and a tune you already know by heart. The best first piece there is."
+    },
+    "cover": "/covers/twinkle-twinkle.svg",
+    "category": "beginner",
+    "difficulty": "beginner",
+    "duration": 28.8,
+    "bpm": 100,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 66,
+    "sections": [
+      {
+        "name": {
+          "vi": "Mở đầu",
+          "en": "Opening"
+        },
+        "startTime": 0,
+        "endTime": 9.6
+      },
+      {
+        "name": {
+          "vi": "Đoạn giữa",
+          "en": "Middle"
+        },
+        "startTime": 9.6,
+        "endTime": 19.2
+      },
+      {
+        "name": {
+          "vi": "Trở lại",
+          "en": "Return"
+        },
+        "startTime": 19.2,
+        "endTime": 28.8
+      }
+    ]
+  }
+]

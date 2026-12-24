@@ -1,0 +1,5 @@
+[
+  { "id": "grand-piano", "name": { "vi": "Đại dương cầm", "en": "Concert Grand" }, "description": { "vi": "Thu từ đàn Yamaha C5, ấm và chi tiết.", "en": "A sampled Yamaha C5, warm and detailed." } },
+  { "id": "electric-piano", "name": { "vi": "Piano điện", "en": "Electric Piano" }, "description": { "vi": "Mềm, trong như tiếng chuông, thân tiếng dịu.", "en": "Soft, bell-like tines with a mellow body." } },
+  { "id": "music-box", "name": { "vi": "Hộp nhạc", "en": "Music Box" }, "description": { "vi": "Sáng, mảnh và tắt nhanh.", "en": "Bright, delicate and quick to fade." } }
+]
