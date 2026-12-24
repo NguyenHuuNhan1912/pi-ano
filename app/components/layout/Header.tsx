@@ -1,10 +1,10 @@
 import { Languages, Moon, Sun } from "lucide-react";
 import { Link } from "react-router";
-import { LogoMark } from "~/components/shared/Logo";
+import { LogoMark } from "~/components/shared/logo";
 import { Button } from "~/components/ui/button";
 import { useI18n } from "~/i18n";
 import { usePreferences } from "~/stores/preferences-store";
-import { SearchBox } from "./SearchBox";
+import { SearchBox } from "./search-box";
 
 export function Header() {
   const { t, language } = useI18n();

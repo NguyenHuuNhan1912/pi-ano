@@ -1,10 +1,10 @@
 import { motion } from "motion/react";
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router";
-import { Footer } from "~/components/layout/Footer";
-import { Header } from "~/components/layout/Header";
-import { MobileNav } from "~/components/layout/MobileNav";
-import { Sidebar } from "~/components/layout/Sidebar";
+import { Footer } from "~/components/layout/footer";
+import { Header } from "~/components/layout/header";
+import { MobileNav } from "~/components/layout/mobile-nav";
+import { Sidebar } from "~/components/layout/sidebar";
 import { preview, usePreview } from "~/features/playback/preview";
 import { useI18n } from "~/i18n";
 

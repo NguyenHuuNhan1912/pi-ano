@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { EmptyState } from "~/components/shared/EmptyState";
+import { EmptyState } from "~/components/shared/empty-state";
 import { Button } from "~/components/ui/button";
 import { getI18n, pageTitle, useI18n } from "~/i18n";
 

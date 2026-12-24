@@ -1,7 +1,7 @@
 import { Link } from "react-router";
-import { EmptyState } from "~/components/shared/EmptyState";
-import { Page } from "~/components/shared/Page";
-import { PageHeading } from "~/components/shared/PageHeading";
+import { EmptyState } from "~/components/shared/empty-state";
+import { Page } from "~/components/shared/page";
+import { PageHeading } from "~/components/shared/page-heading";
 import { Button } from "~/components/ui/button";
 import { getI18n, pageTitle, useI18n } from "~/i18n";
 import { songService } from "~/features/songs/song-service";

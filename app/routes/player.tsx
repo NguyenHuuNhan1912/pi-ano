@@ -1,5 +1,5 @@
-import { Player } from "~/components/player/Player";
-import { SongError } from "~/components/shared/ErrorScreen";
+import { Player } from "~/components/player/player";
+import { SongError } from "~/components/shared/error-screen";
 import { getI18n, pageTitle, useI18n } from "~/i18n";
 import { songService } from "~/features/songs/song-service";
 import { useSong } from "~/hooks/use-song";

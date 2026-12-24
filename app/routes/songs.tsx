@@ -1,12 +1,12 @@
 import { LayoutGrid, List } from "lucide-react";
 import { useSearchParams } from "react-router";
-import { ImportButton } from "~/components/import/ImportButton";
+import { ImportButton } from "~/components/import/import-button";
 import { useImportedSongs } from "~/stores/imported-songs-store";
-import { SongCard } from "~/components/music/SongCard/SongCard";
-import { SongGrid, SongRow } from "~/components/music/SongCard/SongRow";
-import { EmptyState } from "~/components/shared/EmptyState";
-import { Page } from "~/components/shared/Page";
-import { PageHeading } from "~/components/shared/PageHeading";
+import { SongCard } from "~/components/music/song-card/song-card";
+import { SongGrid, SongRow } from "~/components/music/song-card/song-row";
+import { EmptyState } from "~/components/shared/empty-state";
+import { Page } from "~/components/shared/page";
+import { PageHeading } from "~/components/shared/page-heading";
 import { Button } from "~/components/ui/button";
 import { Segmented } from "~/components/ui/segmented";
 import { Select } from "~/components/ui/select";

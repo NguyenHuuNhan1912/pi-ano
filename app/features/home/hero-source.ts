@@ -1,4 +1,4 @@
-import type { StageSource } from "~/components/music/PianoRoll/PianoStage";
+import type { StageSource } from "~/components/music/piano-roll/piano-stage";
 import { KeyPlayer } from "~/features/piano/key-player";
 import { KEY_PLAYING_LEFT, KEY_PLAYING_RIGHT, KEY_PRESSED, KeyStateStore } from "~/features/piano/key-state-store";
 import type { PianoSong } from "~/features/songs/song-schema";

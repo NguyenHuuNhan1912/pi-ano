@@ -1,9 +1,9 @@
 import { useCallback, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
-import { MusicControls } from "~/components/music/MusicControls/MusicControls";
-import { PianoStage } from "~/components/music/PianoRoll/PianoStage";
-import { PlaybackProgress } from "~/components/music/PlaybackProgress/PlaybackProgress";
-import { SheetDialog } from "~/components/sheet/SheetDialog";
+import { MusicControls } from "~/components/music/music-controls/music-controls";
+import { PianoStage } from "~/components/music/piano-roll/piano-stage";
+import { PlaybackProgress } from "~/components/music/playback-progress/playback-progress";
+import { SheetDialog } from "~/components/sheet/sheet-dialog";
 import { fitRange, rangeAround, WHOLE_PIANO } from "~/features/piano/keyboard-layout";
 import { useI18n } from "~/i18n";
 import type { PianoSong } from "~/features/songs/song-schema";
@@ -12,13 +12,13 @@ import { usePlayerController } from "~/hooks/use-player-controller";
 import { handSelectionSchema, playbackModeSchema } from "~/services/storage-schema";
 import { usePlayerStore } from "~/stores/player-store";
 import { usePreferences } from "~/stores/preferences-store";
-import { OctaveControl } from "./OctaveControl";
-import type { KeyboardSize } from "./KeyboardSizeRow";
-import { PlayerSettings } from "./PlayerSettings";
-import { PlayerToolbar } from "./PlayerToolbar";
-import { PracticeBar } from "./PracticeBar";
-import { ResultDialog } from "./ResultDialog";
-import { StageOverlay } from "./StageOverlay";
+import { OctaveControl } from "./octave-control";
+import type { KeyboardSize } from "./keyboard-size-row";
+import { PlayerSettings } from "./player-settings";
+import { PlayerToolbar } from "./player-toolbar";
+import { PracticeBar } from "./practice-bar";
+import { ResultDialog } from "./result-dialog";
+import { StageOverlay } from "./stage-overlay";
 
 /** Room for all 88 keys without making them hard to read. */
 const WIDE = "(min-width: 1280px)";

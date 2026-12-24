@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from "react";
-import { KeyLayoutRow } from "~/components/player/KeyboardSizeRow";
-import { InstrumentPicker } from "~/components/shared/InstrumentPicker";
-import { Page } from "~/components/shared/Page";
-import { PageHeading } from "~/components/shared/PageHeading";
+import { KeyLayoutRow } from "~/components/player/keyboard-size-row";
+import { InstrumentPicker } from "~/components/shared/instrument-picker";
+import { Page } from "~/components/shared/page";
+import { PageHeading } from "~/components/shared/page-heading";
 import { Button } from "~/components/ui/button";
 import { Dialog } from "~/components/ui/dialog";
 import { Segmented } from "~/components/ui/segmented";

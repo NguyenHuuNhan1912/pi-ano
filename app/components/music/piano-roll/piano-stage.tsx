@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, type PointerEvent, type ReactNode } from "react";
-import { PianoKeyboard } from "~/components/music/PianoKeyboard/PianoKeyboard";
+import { PianoKeyboard } from "~/components/music/piano-keyboard/piano-keyboard";
 import type { KeyStateStore } from "~/features/piano/key-state-store";
 import { createKeyboardLayout } from "~/features/piano/keyboard-layout";
 import type { PianoNote, PianoSong } from "~/features/songs/song-schema";

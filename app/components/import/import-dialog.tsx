@@ -6,8 +6,8 @@ import type { TrackRole } from "~/features/import/hand-split";
 import { ImportError, parseMidi, type ImportErrorCode, type ParsedMidi } from "~/features/import/midi-parser";
 import { useI18n } from "~/i18n";
 import { useImportedSongs } from "~/stores/imported-songs-store";
-import { FileDrop } from "./FileDrop";
-import { ImportReview } from "./ImportReview";
+import { FileDrop } from "./file-drop";
+import { ImportReview } from "./import-review";
 
 /** "song_gio-piano.mid" -> "song gio piano" */
 function titleFrom(fileName: string): string {

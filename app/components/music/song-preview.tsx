@@ -1,6 +1,6 @@
 import { LoaderCircle, Pause, Play } from "lucide-react";
 import { useCallback } from "react";
-import { PlaybackProgress } from "~/components/music/PlaybackProgress/PlaybackProgress";
+import { PlaybackProgress } from "~/components/music/playback-progress/playback-progress";
 import { Button } from "~/components/ui/button";
 import { preview, usePreview } from "~/features/playback/preview";
 import { useI18n } from "~/i18n";

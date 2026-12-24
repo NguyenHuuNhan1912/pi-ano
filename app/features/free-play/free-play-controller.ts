@@ -1,5 +1,5 @@
-import type { StageSource } from "~/components/music/PianoRoll/PianoStage";
-import type { Trail } from "~/components/music/PianoRoll/trail-renderer";
+import type { StageSource } from "~/components/music/piano-roll/piano-stage";
+import type { Trail } from "~/components/music/piano-roll/trail-renderer";
 import type { audioEngine } from "~/features/audio/audio-engine";
 import { createImportedSong, expandImportedSong, MAX_NOTES, MAX_SECONDS, type ImportedSong } from "~/features/import/build-song";
 import { clampBase } from "~/features/piano/key-map";

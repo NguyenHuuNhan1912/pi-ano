@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { useBlocker, useNavigate, useSearchParams } from "react-router";
-import { FreePlayControls } from "~/components/free-play/FreePlayControls";
-import { FreePlayOverlay } from "~/components/free-play/FreePlayOverlay";
-import { FreePlaySheet, SongSelect } from "~/components/free-play/FreePlaySheet";
-import { FreePlaySettings } from "~/components/free-play/FreePlaySettings";
-import { SaveTakeDialog, UnsavedTakeDialog } from "~/components/free-play/TakeDialogs";
-import { PianoStage } from "~/components/music/PianoRoll/PianoStage";
-import { OctaveControl } from "~/components/player/OctaveControl";
-import { PlayerToolbar } from "~/components/player/PlayerToolbar";
-import type { KeyboardSize } from "~/components/player/KeyboardSizeRow";
+import { FreePlayControls } from "~/components/free-play/free-play-controls";
+import { FreePlayOverlay } from "~/components/free-play/free-play-overlay";
+import { FreePlaySheet, SongSelect } from "~/components/free-play/free-play-sheet";
+import { InstrumentSelect } from "~/components/shared/instrument-picker";
+import { FreePlaySettings } from "~/components/free-play/free-play-settings";
+import { SaveTakeDialog, UnsavedTakeDialog } from "~/components/free-play/take-dialogs";
+import { PianoStage } from "~/components/music/piano-roll/piano-stage";
+import { OctaveControl } from "~/components/player/octave-control";
+import { PlayerToolbar } from "~/components/player/player-toolbar";
+import type { KeyboardSize } from "~/components/player/keyboard-size-row";
 import { rangeAround, WHOLE_PIANO } from "~/features/piano/keyboard-layout";
 import { useComputerKeyboard } from "~/hooks/use-computer-keyboard";
 import { useKeyLayout } from "~/hooks/use-key-layout";
@@ -77,7 +78,10 @@ export default function FreePlay() {
         <FreePlayControls controller={controller} onRecord={() => (unsaved ? setDialog("replace") : controller.record())} onSave={openSave} />
       </PlayerToolbar>
       <div className="flex items-center justify-between gap-3 px-3 py-1.5 sm:px-4">
-        <SongSelect slug={songSlug} onChange={(slug) => setParams(slug ? { song: slug } : {}, { replace: true })} />
+        <div className="flex min-w-0 items-center gap-2">
+          <InstrumentSelect className="shrink-0" />
+          <SongSelect slug={songSlug} onChange={(slug) => setParams(slug ? { song: slug } : {}, { replace: true })} />
+        </div>
         <OctaveControl onShift={(direction) => controller.shiftOctave(direction)} />
       </div>
       <PianoStage source={controller} range={range} baseMidi={baseMidi} showLabels={showLabels} showHints={showHints} className="flex-1">

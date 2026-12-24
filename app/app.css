@@ -30,6 +30,7 @@
   --success: #059669;
   --warning: #b45309;
   --danger: #dc2626;
+  --scroll-thumb: rgb(9 9 11 / 0.3);
   --shadow: 0 1px 2px rgb(9 9 11 / 0.05), 0 12px 32px rgb(9 9 11 / 0.09);
 
   --stage: #f1f0f6;
@@ -71,6 +72,7 @@
   --success: #34d399;
   --warning: #fbbf24;
   --danger: #f87171;
+  --scroll-thumb: rgb(255 255 255 / 0.26);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px rgb(0 0 0 / 0.45);
 
   --stage: #0b0b0e;
@@ -147,6 +149,36 @@
   }
   ::selection {
     background: var(--accent-subtle);
+  }
+
+  /* Slim rounded scrollbars. Touch screens keep their own, which fade away. */
+  @media (hover: hover) and (pointer: fine) {
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    /* The clear border insets the thumb, leaving a 6px bar that is easy to grab. */
+    ::-webkit-scrollbar-thumb {
+      min-height: 48px;
+      border: 3px solid transparent;
+      border-radius: 999px;
+      background: var(--scroll-thumb) padding-box;
+    }
+    ::-webkit-scrollbar-thumb:hover,
+    ::-webkit-scrollbar-thumb:active {
+      background-color: var(--accent);
+    }
+    /* Firefox. Chrome must not see these: they would switch off the rules above. */
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scroll-thumb) transparent;
+      }
+    }
   }
 }
 

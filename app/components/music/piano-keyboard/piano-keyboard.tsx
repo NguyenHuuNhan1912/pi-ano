@@ -3,8 +3,8 @@ import type { KeyStateStore } from "~/features/piano/key-state-store";
 import type { KeyboardLayout } from "~/features/piano/keyboard-layout";
 import { useI18n } from "~/i18n";
 import { pitchLabel, pitchName } from "~/utils/pitch";
-import { PianoKey } from "./PianoKey";
-import { usePianoPointer } from "./usePianoPointer";
+import { PianoKey } from "./piano-key";
+import { usePianoPointer } from "./use-piano-pointer";
 import "./piano-keyboard.css";
 
 interface PianoKeyboardProps {

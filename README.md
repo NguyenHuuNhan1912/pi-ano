@@ -58,7 +58,7 @@ The **Nhập file MIDI / Import MIDI file** button on the Songs page turns a `.m
 
 - Piano samples: [Salamander Grand Piano V3](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Songs are public-domain works in simplified arrangements, or originals written for this app.
-- Exception: "Sóng Gió" and "Bạc Phận" (Jack, K-ICM) are under copyright and included for personal practice. Get permission or remove them before publishing the app; `scripts/scores/song-gio.ts` and `bac-phan.ts` list the files.
+- Exception: "Sóng Gió", "Bạc Phận" (Jack, K-ICM) and "Chúng Ta Không Thuộc Về Nhau" (Sơn Tùng M-TP) are under copyright and included for personal practice. Get permission or remove them before publishing the app; `song-gio.ts`, `bac-phan.ts` and `chung-ta-khong-thuoc-ve-nhau.ts` in `scripts/scores` list the files.
 
 ## Languages
 

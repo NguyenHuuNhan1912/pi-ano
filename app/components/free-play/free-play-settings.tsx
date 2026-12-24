@@ -1,6 +1,6 @@
-import { VolumeControl } from "~/components/player/PlayerToolbar";
-import { KeyboardSizeRow, KeyLayoutRow, type KeyboardSize } from "~/components/player/KeyboardSizeRow";
-import { InstrumentPicker } from "~/components/shared/InstrumentPicker";
+import { VolumeControl } from "~/components/player/player-toolbar";
+import { KeyboardSizeRow, KeyLayoutRow, type KeyboardSize } from "~/components/player/keyboard-size-row";
+import { InstrumentPicker } from "~/components/shared/instrument-picker";
 import { Dialog } from "~/components/ui/dialog";
 import { SwitchRow } from "~/components/ui/switch";
 import { useI18n } from "~/i18n";

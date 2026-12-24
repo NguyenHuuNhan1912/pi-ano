@@ -96,6 +96,7 @@ export const en: Messages = {
     by: (title, artist) => `${title} by ${artist}`,
     startLearning: "Start learning",
     learn: "Learn",
+    freePlayWith: (title) => `Free play with ${title}`,
     addFavorite: "Add to favorites",
     inFavorites: "In favorites",
     addFavoriteLabel: (title) => `Add ${title} to favorites`,

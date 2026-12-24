@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { playerUrl } from "~/features/songs/player-url";
+import { freePlayUrl, playerUrl } from "~/features/songs/player-url";
 import type { SongMeta } from "~/features/songs/song-schema";
 import { useI18n } from "~/i18n";
 import { Button } from "~/components/ui/button";
 import { formatTime } from "~/utils/format";
-import { DifficultyBadge } from "./DifficultyBadge";
-import { FavoriteButton } from "./FavoriteButton";
-import { PreviewButton } from "./PreviewButton";
+import { DifficultyBadge } from "./difficulty-badge";
+import { FavoriteButton } from "./favorite-button";
+import { PreviewButton } from "./preview-button";
 
 export function SongRow({ song }: { song: SongMeta }) {
   const { t, text } = useI18n();
@@ -29,6 +29,9 @@ export function SongRow({ song }: { song: SongMeta }) {
       <div className="relative z-1 flex items-center gap-1">
         <FavoriteButton songId={song.id} title={song.title} />
         <PreviewButton slug={song.slug} title={song.title} className="size-9 bg-hover text-fg shadow-none" />
+        <Button asChild variant="ghost" size="sm" className="hidden @3xl:inline-flex">
+          <Link to={freePlayUrl(song.slug)} aria-label={t.song.freePlayWith(song.title)}>{t.nav.freePlay}</Link>
+        </Button>
         <Button asChild variant="ghost" size="sm" className="hidden @md:inline-flex">
           <Link to={playerUrl(song.slug)}>{t.song.learn}</Link>
         </Button>

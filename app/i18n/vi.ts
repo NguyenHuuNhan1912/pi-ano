@@ -93,6 +93,7 @@ export const vi = {
     by: (title: string, artist: string) => `${title}, ${artist}`,
     startLearning: "Bắt đầu học",
     learn: "Học",
+    freePlayWith: (title: string) => `Chơi tự do với bài ${title}`,
     addFavorite: "Thêm vào yêu thích",
     inFavorites: "Đã yêu thích",
     addFavoriteLabel: (title: string) => `Thêm ${title} vào yêu thích`,

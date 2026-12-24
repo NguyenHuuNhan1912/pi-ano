@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { isRouteErrorResponse, Link, Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import type { Route } from "./+types/root";
 import "./app.css";
-import { LogoMark } from "./components/shared/Logo";
+import { LogoMark } from "./components/shared/logo";
 import { Button } from "./components/ui/button";
 import { useAppEffects } from "./hooks/use-app-effects";
 import { getI18n, useI18n } from "./i18n";

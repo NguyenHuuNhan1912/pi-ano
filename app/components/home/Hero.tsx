@@ -1,7 +1,7 @@
 import { Play } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import { Link } from "react-router";
-import { PianoStage } from "~/components/music/PianoRoll/PianoStage";
+import { PianoStage } from "~/components/music/piano-roll/piano-stage";
 import { Button } from "~/components/ui/button";
 import { HeroSource } from "~/features/home/hero-source";
 import { fitRange } from "~/features/piano/keyboard-layout";
@@ -27,12 +27,15 @@ export function Hero() {
   const { t } = useI18n();
   const state = useSong(HERO_SONG);
   return (
-    <section className="relative h-[min(44rem,calc(100dvh-5rem))] min-h-[34rem] overflow-hidden bg-stage">
+    <section className="relative h-[min(44rem,calc(100dvh-5rem))] min-h-[34rem] overflow-hidden bg-stage [--headline:clamp(2.375rem,5.6vw,4.75rem)]">
       {state.status === "ready" && <LivePiano song={state.song} />}
-      {/* Keeps the headline readable over the falling notes. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-28 top-0 bg-linear-to-b from-bg via-bg/80 via-45% to-transparent to-75% sm:bottom-36 sm:bg-linear-to-r sm:via-bg/85 sm:via-35%" aria-hidden="true" />
+      {/* Hides the notes behind the text; they come into view beside it and just above the keys. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-28 top-0 bg-linear-to-b from-bg from-[24rem] to-transparent to-[31rem] sm:bottom-36 sm:mask-linear-180 sm:mask-linear-from-80% sm:mask-linear-to-100% sm:bg-linear-to-r sm:from-[calc(2rem+var(--headline)*9.4)] sm:to-[calc(12rem+var(--headline)*9.4)]"
+        aria-hidden="true"
+      />
       <div className="pointer-events-none relative px-4 pt-10 sm:px-8 sm:pt-[min(7rem,13dvh)]">
-        <h1 className="text-[clamp(2.375rem,5.6vw,4.75rem)] font-semibold leading-[1.12] tracking-[-0.04em]">
+        <h1 className="text-(length:--headline) font-semibold leading-[1.12] tracking-[-0.04em]">
           {t.home.headline.map((line) => (
             <span key={line} className="block">{line}</span>
           ))}

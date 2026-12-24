@@ -1,4 +1,4 @@
-import { SheetContent } from "~/components/sheet/SheetContent";
+import { SheetContent } from "~/components/sheet/sheet-content";
 import { Select } from "~/components/ui/select";
 import { songService } from "~/features/songs/song-service";
 import { useSong } from "~/hooks/use-song";
@@ -10,7 +10,7 @@ const NONE = "none";
 export function SongSelect({ slug, onChange }: { slug: string | null; onChange: (slug: string | null) => void }) {
   const { t } = useI18n();
   const options = [{ value: NONE, label: t.freePlay.noSong }, ...songService.filterSongs({ sort: "title" }).map((song) => ({ value: song.slug, label: song.title }))];
-  return <Select label={t.freePlay.chooseSong} value={slug ?? NONE} options={options} onChange={(value) => onChange(value === NONE ? null : value)} className="max-w-64" />;
+  return <Select label={t.freePlay.chooseSong} value={slug ?? NONE} options={options} onChange={(value) => onChange(value === NONE ? null : value)} className="min-w-0 max-w-64" />;
 }
 
 /** A song's letters above the keys, to read while playing. Not a dialog, so the piano keeps working. */

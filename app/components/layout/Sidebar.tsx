@@ -2,7 +2,7 @@ import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
-import { LogoMark } from "~/components/shared/Logo";
+import { LogoMark } from "~/components/shared/logo";
 import { songService } from "~/features/songs/song-service";
 import { useMediaQuery } from "~/hooks/use-media-query";
 import { useI18n } from "~/i18n";

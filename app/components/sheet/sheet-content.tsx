@@ -6,8 +6,8 @@ import type { Hand, PianoSong } from "~/features/songs/song-schema";
 import { useKeyLayout } from "~/hooks/use-key-layout";
 import { useI18n } from "~/i18n";
 import { useLyrics } from "~/stores/lyrics-store";
-import { LyricsForm } from "./LyricsForm";
-import { SheetView } from "./SheetView";
+import { LyricsForm } from "./lyrics-form";
+import { SheetView } from "./sheet-view";
 
 const HANDS = ["left", "right"] as const;
 

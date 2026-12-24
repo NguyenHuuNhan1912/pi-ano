@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { CategoryKeys } from "~/components/home/CategoryKeys";
-import { ContinueLearning } from "~/components/home/ContinueLearning";
-import { DailyPractice } from "~/components/home/DailyPractice";
-import { Hero } from "~/components/home/Hero";
-import { SongCard } from "~/components/music/SongCard/SongCard";
-import { SongGrid, SongRow } from "~/components/music/SongCard/SongRow";
+import { CategoryKeys } from "~/components/home/category-keys";
+import { ContinueLearning } from "~/components/home/continue-learning";
+import { DailyPractice } from "~/components/home/daily-practice";
+import { Hero } from "~/components/home/hero";
+import { SongCard } from "~/components/music/song-card/song-card";
+import { SongGrid, SongRow } from "~/components/music/song-card/song-row";
 import { useI18n } from "~/i18n";
 import { songService } from "~/features/songs/song-service";
 

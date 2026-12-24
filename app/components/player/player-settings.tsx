@@ -1,4 +1,4 @@
-import { InstrumentPicker } from "~/components/shared/InstrumentPicker";
+import { InstrumentPicker } from "~/components/shared/instrument-picker";
 import { Dialog } from "~/components/ui/dialog";
 import { SwitchRow } from "~/components/ui/switch";
 import { useKeyLayout } from "~/hooks/use-key-layout";
@@ -6,8 +6,8 @@ import { useI18n } from "~/i18n";
 import type { PlaybackMode } from "~/services/storage-schema";
 import { usePlayerStore } from "~/stores/player-store";
 import { usePreferences } from "~/stores/preferences-store";
-import { KeyboardSizeRow, KeyLayoutRow, type KeyboardSize } from "./KeyboardSizeRow";
-import { VolumeControl } from "./PlayerToolbar";
+import { KeyboardSizeRow, KeyLayoutRow, type KeyboardSize } from "./keyboard-size-row";
+import { VolumeControl } from "./player-toolbar";
 
 interface PlayerSettingsProps {
   open: boolean;

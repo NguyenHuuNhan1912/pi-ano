@@ -1,6 +1,6 @@
 import { Dialog } from "~/components/ui/dialog";
 import type { Hand, PianoSong } from "~/features/songs/song-schema";
-import { SheetContent } from "./SheetContent";
+import { SheetContent } from "./sheet-content";
 
 interface SheetDialogProps {
   song: PianoSong;

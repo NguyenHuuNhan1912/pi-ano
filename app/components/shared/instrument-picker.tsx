@@ -1,5 +1,6 @@
 import { RadioGroup } from "radix-ui";
 import { z } from "zod";
+import { Select } from "~/components/ui/select";
 import instrumentsJson from "~/data/instruments.json";
 import { useI18n } from "~/i18n";
 import { localizedTextSchema } from "~/i18n/localized";
@@ -25,4 +26,13 @@ export function InstrumentPicker() {
       ))}
     </RadioGroup.Root>
   );
+}
+
+/** The same choice as one compact control, for toolbars. */
+export function InstrumentSelect({ className }: { className?: string }) {
+  const { t, text } = useI18n();
+  const instrument = usePreferences((state) => state.instrument);
+  const update = usePreferences((state) => state.update);
+  const options = instruments.map(({ id, name }) => ({ value: id, label: text(name) }));
+  return <Select label={t.song.instrument} value={instrument} options={options} onChange={(id) => update({ instrument: id })} className={className} />;
 }

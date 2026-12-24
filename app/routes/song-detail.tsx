@@ -1,17 +1,17 @@
 import { Eye, GraduationCap, Target } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
-import { DeleteSong } from "~/components/import/DeleteSong";
-import { DifficultyBadge } from "~/components/music/SongCard/DifficultyBadge";
-import { FavoriteButton } from "~/components/music/SongCard/FavoriteButton";
-import { SongPreview } from "~/components/music/SongPreview";
-import { SongError } from "~/components/shared/ErrorScreen";
-import { InstrumentPicker } from "~/components/shared/InstrumentPicker";
-import { Page } from "~/components/shared/Page";
+import { DeleteSong } from "~/components/import/delete-song";
+import { DifficultyBadge } from "~/components/music/song-card/difficulty-badge";
+import { FavoriteButton } from "~/components/music/song-card/favorite-button";
+import { SongPreview } from "~/components/music/song-preview";
+import { SongError } from "~/components/shared/error-screen";
+import { InstrumentPicker } from "~/components/shared/instrument-picker";
+import { Page } from "~/components/shared/page";
 import { Button } from "~/components/ui/button";
 import { Segmented } from "~/components/ui/segmented";
 import { getI18n, pageTitle, useI18n } from "~/i18n";
-import { playerUrl } from "~/features/songs/player-url";
+import { freePlayUrl, playerUrl } from "~/features/songs/player-url";
 import { SongNotFoundError, songService } from "~/features/songs/song-service";
 import type { HandSelection } from "~/services/storage-schema";
 import { useLibrary } from "~/stores/library-store";
@@ -57,6 +57,9 @@ export default function SongDetail({ params }: Route.ComponentProps) {
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild size="lg">
               <Link to={playerUrl(song.slug, "learn", hands)}>{t.song.startLearning}</Link>
+            </Button>
+            <Button asChild size="lg" variant="secondary">
+              <Link to={freePlayUrl(song.slug)} aria-label={t.song.freePlayWith(song.title)}>{t.nav.freePlay}</Link>
             </Button>
             <FavoriteButton songId={song.id} title={song.title} showText className="flex h-13 w-auto items-center gap-2 rounded-lg px-4 font-medium" />
             {songService.isImported(song.id) && <DeleteSong id={song.id} title={song.title} />}

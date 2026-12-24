@@ -6,6 +6,11 @@ export function playerUrl(slug: string, mode: PlaybackMode = "learn", hands: Han
   return `/player/${slug}?${params}`;
 }
 
+/** The open piano, with this song's letters above the keys. */
+export function freePlayUrl(slug: string): string {
+  return `/free-play?${new URLSearchParams({ song: slug })}`;
+}
+
 export function continueUrl(slug: string, progress: PracticeProgress): string {
   return playerUrl(slug, progress.lastMode, progress.lastHands, progress.lastPosition);
 }
