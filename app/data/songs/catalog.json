@@ -155,6 +155,62 @@
     ]
   },
   {
+    "id": "buong-doi-tay-nhau-ra",
+    "slug": "buong-doi-tay-nhau-ra",
+    "title": "Buông Đôi Tay Nhau Ra",
+    "artist": "Sơn Tùng M-TP",
+    "description": {
+      "vi": "Bản piano hai tay chép từ phổ nhạc. Tay phải có thêm hợp âm dưới giai điệu, nên tập giai điệu trước.",
+      "en": "A two-hand piano version from sheet music. The right hand adds chords under the tune, so learn the tune first."
+    },
+    "cover": "/covers/buong-doi-tay-nhau-ra.svg",
+    "category": "pop",
+    "difficulty": "intermediate",
+    "duration": 75.294,
+    "bpm": 102,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 479,
+    "sections": [
+      {
+        "name": {
+          "vi": "Dạo đầu",
+          "en": "Intro"
+        },
+        "startTime": 0,
+        "endTime": 18.824
+      },
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "Verse"
+        },
+        "startTime": 18.824,
+        "endTime": 37.647
+      },
+      {
+        "name": {
+          "vi": "Dẫn vào điệp khúc",
+          "en": "Pre-chorus"
+        },
+        "startTime": 37.647,
+        "endTime": 56.471
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 56.471,
+        "endTime": 75.294
+      }
+    ]
+  },
+  {
     "id": "canon-in-d",
     "slug": "canon-in-d",
     "title": "Canon in D",
@@ -501,6 +557,94 @@
         },
         "startTime": 25.263,
         "endTime": 50.526
+      }
+    ]
+  },
+  {
+    "id": "nguoi-dung",
+    "slug": "nguoi-dung",
+    "title": "Người Dưng",
+    "artist": "Jack - J97",
+    "description": {
+      "vi": "Bản piano hai tay theo phổ của DAT, dài và nhanh. Tập từng đoạn ở tốc độ chậm trước.",
+      "en": "A two-hand piano version from DAT's sheet, long and fast. Learn it one section at a time, slowly."
+    },
+    "cover": "/covers/nguoi-dung.svg",
+    "category": "pop",
+    "difficulty": "advanced",
+    "duration": 216,
+    "bpm": 190,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 1267,
+    "sections": [
+      {
+        "name": {
+          "vi": "Dạo đầu",
+          "en": "Intro"
+        },
+        "startTime": 0,
+        "endTime": 34.105
+      },
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "Verse 1"
+        },
+        "startTime": 34.105,
+        "endTime": 73.263
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 73.263,
+        "endTime": 94.737
+      },
+      {
+        "name": {
+          "vi": "Nhạc giữa bài",
+          "en": "Solo"
+        },
+        "startTime": 94.737,
+        "endTime": 114.947
+      },
+      {
+        "name": {
+          "vi": "Lời hai",
+          "en": "Verse 2"
+        },
+        "startTime": 114.947,
+        "endTime": 135.158
+      },
+      {
+        "name": {
+          "vi": "Nhạc chuyển",
+          "en": "Interlude"
+        },
+        "startTime": 135.158,
+        "endTime": 154.105
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc cuối",
+          "en": "Last chorus"
+        },
+        "startTime": 154.105,
+        "endTime": 194.526
+      },
+      {
+        "name": {
+          "vi": "Đoạn kết",
+          "en": "Outro"
+        },
+        "startTime": 194.526,
+        "endTime": 216
       }
     ]
   },
