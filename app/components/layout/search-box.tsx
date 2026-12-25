@@ -1,6 +1,6 @@
-import { Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
+import { SearchIcon } from "~/components/ui/icons";
 import { useI18n } from "~/i18n";
 
 /** The search box doubles as the library's search: it owns `/songs?q=`. */
@@ -31,7 +31,7 @@ export function SearchBox() {
   return (
     <label className="relative w-full max-w-sm">
       <span className="sr-only">{t.nav.search}</span>
-      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
+      <SearchIcon className="pointer-events-none absolute left-3 top-1/2 size-4.5 -translate-y-1/2 text-muted" aria-hidden />
       <input
         ref={input}
         type="search"

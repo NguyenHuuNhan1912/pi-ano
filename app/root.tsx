@@ -7,6 +7,7 @@ import { LogoMark } from "./components/shared/logo";
 import { Button } from "./components/ui/button";
 import { useAppEffects } from "./hooks/use-app-effects";
 import { getI18n, useI18n } from "./i18n";
+import { LANGUAGE_INFO } from "./i18n/languages";
 import { useImportedSongs } from "./stores/imported-songs-store";
 import { useLyrics } from "./stores/lyrics-store";
 import { useLibrary } from "./stores/library-store";
@@ -20,14 +21,14 @@ if (typeof window !== "undefined") {
   useLyrics.getState().hydrate();
 }
 
-/** Runs before first paint, so a saved light theme never flashes dark. */
-const THEME_SCRIPT = `try{if(JSON.parse(localStorage.getItem("melody-flow:preferences")).theme==="light")document.documentElement.classList.remove("dark")}catch(e){}`;
+/** Runs before first paint, so a light theme never flashes dark. */
+const THEME_SCRIPT = `try{var t=JSON.parse(localStorage.getItem("melody-flow:preferences")).theme;if(t==="light"||t==="system"&&!matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.remove("dark")}catch(e){}`;
 
 export function Layout({ children }: { children: ReactNode }) {
   // Subscribing here also re-evaluates every route's translated <title>.
   const { language } = useI18n();
   return (
-    <html lang={language} className="dark" suppressHydrationWarning>
+    <html lang={LANGUAGE_INFO[language].locale} className="dark" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

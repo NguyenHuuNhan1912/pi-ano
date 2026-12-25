@@ -1,8 +1,8 @@
-import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { Button } from "~/components/ui/button";
 import { Dialog } from "~/components/ui/dialog";
+import { TrashIcon } from "~/components/ui/icons";
 import { useI18n } from "~/i18n";
 import { useLyrics } from "~/stores/lyrics-store";
 import { useImportedSongs } from "~/stores/imported-songs-store";
@@ -16,7 +16,7 @@ export function DeleteSong({ id, title }: { id: string; title: string }) {
   return (
     <>
       <Button variant="ghost" size="lg" className="px-4" onClick={() => setOpen(true)}>
-        <Trash2 className="size-5" aria-hidden />
+        <TrashIcon className="size-5" aria-hidden />
         {t.import.delete}
       </Button>
       <Dialog open={open} onOpenChange={setOpen} title={t.import.deleteTitle(title)} description={t.import.deleteHelp}>

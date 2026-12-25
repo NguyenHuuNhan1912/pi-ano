@@ -1,7 +1,8 @@
 import type { InstrumentId } from "~/services/storage-schema";
 import { useAudioStatus } from "./audio-store";
 import { loadPianoSamples } from "./piano-samples";
-import { createSamplerFactory, synthFactories, type Voice, type VoiceFactory, type VoiceRequest } from "./voices";
+import { isSampled, pianoTones } from "./piano-tones";
+import { createSamplerFactory, fallbackPiano, synthFactories, type Voice, type VoiceFactory, type VoiceRequest } from "./voices";
 
 type ToneModule = typeof import("tone");
 
@@ -26,22 +27,23 @@ class AudioEngine {
   private graph: Graph | null = null;
   private starting: Promise<Graph> | null = null;
   private samples: Promise<void> | null = null;
-  private sampler: VoiceFactory | null = null;
+  private samplers: Map<InstrumentId, VoiceFactory> | null = null;
   private instrument: InstrumentId = "grand-piano";
   private volume = 0.8;
   private tickListeners = new Set<() => void>();
   private clockOffset: number | null = null;
 
   /** Call from a user gesture. Safe to call repeatedly. */
-  async unlock(): Promise<void> {
-    const { tone } = await this.start();
+  async unlock(): Promise<AudioContext> {
+    const { tone, context } = await this.start();
     if (tone.getContext().state !== "running") await tone.start();
+    return context;
   }
 
   /** Resolves once the chosen instrument can play with its real sound. */
-  async prepare(): Promise<void> {
+  async prepare(instrument = this.instrument): Promise<void> {
     await this.unlock();
-    if (this.instrument === "grand-piano") await this.loadSamples();
+    if (isSampled(instrument)) await this.loadSamples();
   }
 
   get isRunning(): boolean {
@@ -76,10 +78,14 @@ class AudioEngine {
   }
 
   /** Starts a note; null while audio is still locked. */
-  play(request: VoiceRequest): Voice | null {
+  play(request: VoiceRequest, instrument = this.instrument): Voice | null {
+    return this.sound(isSampled(instrument) ? (this.samplers?.get(instrument) ?? fallbackPiano) : synthFactories[instrument], request);
+  }
+
+  /** Starts a note on any sound, through the same volume and room as the pianos. */
+  sound(factory: VoiceFactory, request: VoiceRequest): Voice | null {
     if (!this.graph) return null;
     const { context, input } = this.graph;
-    const factory = (this.instrument === "grand-piano" && this.sampler) || synthFactories[this.instrument];
     return factory(context, input, { ...request, time: Math.max(request.time, context.currentTime) });
   }
 
@@ -107,7 +113,7 @@ class AudioEngine {
 
   setInstrument(instrument: InstrumentId) {
     this.instrument = instrument;
-    if (instrument === "grand-piano" && this.graph) void this.loadSamples();
+    if (isSampled(instrument) && this.graph) void this.loadSamples();
   }
 
   private start(): Promise<Graph> {
@@ -150,7 +156,7 @@ class AudioEngine {
     useAudioStatus.setState({ status: "loading", progress: 0 });
     try {
       const samples = await loadPianoSamples(context, (progress) => useAudioStatus.setState({ progress }));
-      this.sampler = createSamplerFactory(samples);
+      this.samplers = new Map(Object.entries(pianoTones).map(([id, tone]) => [id as InstrumentId, createSamplerFactory(samples, tone)]));
       useAudioStatus.setState({ status: "ready" });
     } catch (error) {
       console.warn("Piano samples unavailable, using the built-in synth.", error);

@@ -1,5 +1,5 @@
 import type { Voice, VoiceRequest } from "~/features/audio/voices";
-import type { PianoNote } from "~/features/songs/song-schema";
+import type { Hand, PianoNote } from "~/features/songs/song-schema";
 import { firstNoteFrom } from "./note-index";
 
 /** What playback needs from the audio engine; faked in tests. */
@@ -7,7 +7,7 @@ export interface AudioPort {
   currentTime: () => number;
   audibleTime: () => number;
   onTick: (listener: () => void) => () => void;
-  play: (request: VoiceRequest) => Voice | null;
+  play: (request: VoiceRequest & { hand: Hand }) => Voice | null;
   click: (time: number, accent: boolean) => Voice | null;
 }
 
@@ -221,7 +221,7 @@ export class PlaybackEngine {
   private scheduleNote(note: PianoNote, noteIndex: number) {
     const startsAt = this.timeAt(note.startTime);
     const endsAt = startsAt + note.duration / this.rate;
-    const voice = this.audio.play({ midi: note.midi, velocity: note.velocity, time: startsAt });
+    const voice = this.audio.play({ midi: note.midi, velocity: note.velocity, hand: note.hand, time: startsAt });
     if (!voice) return;
     voice.release(endsAt);
     this.scheduled.push({ voice, startsAt, endsAt, noteIndex, beatIndex: null });

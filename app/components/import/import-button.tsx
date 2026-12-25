@@ -1,6 +1,6 @@
-import { FileMusic } from "lucide-react";
 import { lazy, Suspense, useState } from "react";
 import { Button } from "~/components/ui/button";
+import { ImportIcon } from "~/components/ui/icons";
 import { useI18n } from "~/i18n";
 
 const ImportDialog = lazy(() => import("./import-dialog"));
@@ -11,7 +11,7 @@ export function ImportButton({ variant = "secondary" }: { variant?: "primary" | 
   return (
     <>
       <Button variant={variant} onClick={() => setOpen(true)}>
-        <FileMusic className="size-5" aria-hidden />
+        <ImportIcon className="size-5" aria-hidden />
         {t.import.button}
       </Button>
       {open && (

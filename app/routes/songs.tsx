@@ -1,4 +1,3 @@
-import { LayoutGrid, List } from "lucide-react";
 import { useSearchParams } from "react-router";
 import { ImportButton } from "~/components/import/import-button";
 import { useImportedSongs } from "~/stores/imported-songs-store";
@@ -8,6 +7,7 @@ import { EmptyState } from "~/components/shared/empty-state";
 import { Page } from "~/components/shared/page";
 import { PageHeading } from "~/components/shared/page-heading";
 import { Button } from "~/components/ui/button";
+import { GridIcon, ListIcon } from "~/components/ui/icons";
 import { Segmented } from "~/components/ui/segmented";
 import { Select } from "~/components/ui/select";
 import { getI18n, pageTitle, useI18n } from "~/i18n";
@@ -26,8 +26,8 @@ function useFilterOptions() {
     difficulty: [{ value: "all", label: t.library.anyDifficulty }, ...difficultySchema.options.map((value) => ({ value, label: t.difficulty[value] }))],
     sort,
     view: [
-      { value: "grid", label: <LayoutGrid className="size-4" />, ariaLabel: t.library.grid },
-      { value: "list", label: <List className="size-4" />, ariaLabel: t.library.list },
+      { value: "grid", label: <GridIcon className="size-4" />, ariaLabel: t.library.grid },
+      { value: "list", label: <ListIcon className="size-4" />, ariaLabel: t.library.list },
     ] as const,
   };
 }

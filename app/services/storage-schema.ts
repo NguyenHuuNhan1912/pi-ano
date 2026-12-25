@@ -4,7 +4,10 @@ import { LANGUAGES } from "~/i18n/localized";
 export const PLAYBACK_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5] as const;
 export const playbackModeSchema = z.enum(["watch", "learn", "practice"]);
 export const handSelectionSchema = z.enum(["left", "right", "both"]);
-export const instrumentIdSchema = z.enum(["grand-piano", "electric-piano", "music-box"]);
+export const instrumentIdSchema = z.enum([
+  "grand-piano", "bright-piano", "felt-piano", "upright-piano", "honky-tonk",
+  "lofi-piano", "dream-piano", "muted-piano", "electric-piano", "music-box",
+]);
 
 /** `catch` lets a single bad field fall back without losing the others. */
 export const preferencesSchema = z.object({
@@ -17,7 +20,7 @@ export const preferencesSchema = z.object({
   autoPause: z.boolean().catch(true),
   followOctave: z.boolean().catch(true),
   language: z.enum(LANGUAGES).catch("vi"),
-  theme: z.enum(["dark", "light"]).catch("dark"),
+  theme: z.enum(["light", "dark", "system"]).catch("dark"),
   instrument: instrumentIdSchema.catch("grand-piano"),
   dailyGoalMinutes: z.number().int().min(5).max(60).catch(10),
 });

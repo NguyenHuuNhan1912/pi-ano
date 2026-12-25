@@ -1,5 +1,6 @@
 import type { InstrumentId } from "~/services/storage-schema";
 import { midiToFrequency } from "~/utils/pitch";
+import type { PianoTone, SampledInstrument } from "./piano-tones";
 
 /** One sounding (or scheduled) note. Times are AudioContext seconds. */
 export interface Voice {
@@ -20,7 +21,7 @@ export type VoiceFactory = (context: AudioContext, output: AudioNode, request: V
 const CANCEL_FADE = 0.02;
 
 /** Shared envelope ending: an exponential fade, then stop the sources. */
-function createVoice(context: AudioContext, gain: GainNode, sources: AudioScheduledSourceNode[], start: number, fade: number): Voice {
+export function createVoice(context: AudioContext, gain: GainNode, sources: AudioScheduledSourceNode[], start: number, fade: number): Voice {
   const end = (time: number, constant: number) => {
     const at = Math.max(time, context.currentTime);
     gain.gain.cancelScheduledValues(at);
@@ -40,19 +41,57 @@ function createVoice(context: AudioContext, gain: GainNode, sources: AudioSchedu
   };
 }
 
-export function createSamplerFactory(samples: Map<number, AudioBuffer>): VoiceFactory {
+export function createSamplerFactory(samples: Map<number, AudioBuffer>, tone: PianoTone): VoiceFactory {
   const roots = [...samples.keys()].sort((a, b) => a - b);
+  const { strings = [0], filters = [], attack, decay, release = 1, octave, wobble } = tone;
   return (context, output, { midi, velocity, time }) => {
-    const root = roots.reduce((best, r) => (Math.abs(r - midi) < Math.abs(best - midi) ? r : best));
-    const source = context.createBufferSource();
-    source.buffer = samples.get(root)!;
-    source.playbackRate.value = 2 ** ((midi - root) / 12);
     const gain = context.createGain();
-    gain.gain.value = velocity ** 1.5 * 1.5;
-    source.connect(gain).connect(output);
-    source.start(time);
+    const level = velocity ** 1.5 * 1.5 * tone.level;
+    if (attack) {
+      gain.gain.setValueAtTime(0, time);
+      gain.gain.linearRampToValueAtTime(level, time + attack);
+    } else {
+      gain.gain.setValueAtTime(level, time);
+    }
+    if (decay) gain.gain.setTargetAtTime(0, time + (attack ?? 0), decay);
+
+    const body = filters.reduceRight<AudioNode>((next, { type, frequency, gain: boost = 0 }) => {
+      const filter = context.createBiquadFilter();
+      filter.type = type;
+      filter.frequency.value = frequency;
+      filter.gain.value = boost;
+      filter.connect(next);
+      return filter;
+    }, gain);
+    gain.connect(output);
+
+    const sources: AudioScheduledSourceNode[] = [];
+    const addString = (pitch: number, share: number) => {
+      const root = roots.reduce((best, r) => (Math.abs(r - pitch) < Math.abs(best - pitch) ? r : best));
+      const source = context.createBufferSource();
+      const rate = 2 ** ((pitch - root) / 12);
+      source.buffer = samples.get(root)!;
+      source.playbackRate.value = rate;
+      if (wobble) {
+        const drift = context.createOscillator();
+        const depth = context.createGain();
+        drift.frequency.value = wobble.rate;
+        depth.gain.value = rate * (2 ** (wobble.cents / 1200) - 1);
+        drift.connect(depth).connect(source.playbackRate);
+        drift.start(time);
+        sources.push(drift);
+        source.onended = () => drift.stop();
+      }
+      const mix = context.createGain();
+      mix.gain.value = share;
+      source.connect(mix).connect(body);
+      source.start(time);
+      sources.push(source);
+    };
+    for (const cents of strings) addString(midi + cents / 100, 1 / Math.sqrt(strings.length));
+    if (octave) addString(midi + 12, octave);
     // Low strings are damped more slowly than high ones.
-    return createVoice(context, gain, [source], time, midi < 55 ? 0.16 : 0.11);
+    return createVoice(context, gain, sources, time, (midi < 55 ? 0.16 : 0.11) * release);
   };
 }
 
@@ -86,17 +125,18 @@ function createStruckFactory(partials: Partial[], level: number, attack: number,
   };
 }
 
-export const synthFactories: Record<InstrumentId, VoiceFactory> = {
-  // Stands in for the sampled grand until its recordings have loaded.
-  "grand-piano": createStruckFactory(
-    [
-      { ratio: 1, level: 0.7, decay: 0.9 },
-      { ratio: 2, level: 0.28, decay: 0.55 },
-      { ratio: 3, level: 0.12, decay: 0.32 },
-      { ratio: 4.01, level: 0.06, decay: 0.2 },
-    ],
-    0.5, 0.004, 0.1,
-  ),
+/** Stands in for the recorded pianos until their samples have loaded. */
+export const fallbackPiano = createStruckFactory(
+  [
+    { ratio: 1, level: 0.7, decay: 0.9 },
+    { ratio: 2, level: 0.28, decay: 0.55 },
+    { ratio: 3, level: 0.12, decay: 0.32 },
+    { ratio: 4.01, level: 0.06, decay: 0.2 },
+  ],
+  0.5, 0.004, 0.1,
+);
+
+export const synthFactories: Record<Exclude<InstrumentId, SampledInstrument>, VoiceFactory> = {
   "electric-piano": createStruckFactory(
     [
       { ratio: 1, level: 0.8, decay: 1.3 },
@@ -104,7 +144,7 @@ export const synthFactories: Record<InstrumentId, VoiceFactory> = {
       { ratio: 7, level: 0.09, decay: 0.09 },
       { ratio: 14, level: 0.03, decay: 0.05 },
     ],
-    0.55, 0.005, 0.12,
+    0.25, 0.005, 0.12,
   ),
   "music-box": createStruckFactory(
     [
@@ -112,6 +152,6 @@ export const synthFactories: Record<InstrumentId, VoiceFactory> = {
       { ratio: 4, level: 0.22, decay: 0.25 },
       { ratio: 8.1, level: 0.1, decay: 0.1 },
     ],
-    0.45, 0.002, 0.25,
+    0.28, 0.002, 0.25,
   ),
 };

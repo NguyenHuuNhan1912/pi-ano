@@ -1,0 +1,15 @@
+[
+  { "id": "piano", "name": { "vi": "Piano", "en": "Piano" } },
+  { "id": "guitar", "name": { "vi": "Guitar", "en": "Guitar" } },
+  { "id": "violin", "name": { "vi": "Violin", "en": "Violin" } },
+  { "id": "bamboo-flute", "name": { "vi": "Sáo trúc", "en": "Bamboo flute" } },
+  { "id": "zither", "name": { "vi": "Đàn tranh", "en": "Zither" } },
+  { "id": "saxophone", "name": { "vi": "Saxophone", "en": "Saxophone" } },
+  { "id": "cello", "name": { "vi": "Cello", "en": "Cello" } },
+  { "id": "electric-guitar", "name": { "vi": "Guitar điện", "en": "Electric guitar" } },
+  { "id": "trumpet", "name": { "vi": "Kèn trumpet", "en": "Trumpet" } },
+  { "id": "harmonica", "name": { "vi": "Harmonica", "en": "Harmonica" } },
+  { "id": "harp", "name": { "vi": "Đàn hạc", "en": "Harp" } },
+  { "id": "accordion", "name": { "vi": "Accordion", "en": "Accordion" } },
+  { "id": "organ", "name": { "vi": "Đại phong cầm", "en": "Pipe organ" } }
+]

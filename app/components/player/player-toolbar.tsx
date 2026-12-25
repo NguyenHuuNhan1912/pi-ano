@@ -1,4 +1,3 @@
-import { ArrowLeft, Maximize, Minimize, Settings2, Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router";
 import { Button } from "~/components/ui/button";
 import { Slider } from "~/components/ui/slider";
@@ -7,6 +6,7 @@ import { useI18n } from "~/i18n";
 import { usePreferences } from "~/stores/preferences-store";
 import { formatPercent } from "~/utils/format";
 import type { ReactNode } from "react";
+import { ArrowLeftIcon, ExitFullscreenIcon, FullscreenIcon, MutedIcon, SlidersIcon, VolumeIcon } from "~/components/ui/icons";
 
 export function VolumeControl({ className }: { className?: string }) {
   const { t } = useI18n();
@@ -14,7 +14,7 @@ export function VolumeControl({ className }: { className?: string }) {
   const update = usePreferences((state) => state.update);
   return (
     <div className={className}>
-      {volume === 0 ? <VolumeX className="size-5 shrink-0 text-muted" aria-hidden /> : <Volume2 className="size-5 shrink-0 text-muted" aria-hidden />}
+      {volume === 0 ? <MutedIcon className="size-5 shrink-0 text-muted" aria-hidden /> : <VolumeIcon className="size-5 shrink-0 text-muted" aria-hidden />}
       <Slider label={t.settings.volume} value={volume} max={1} step={0.01} valueText={formatPercent(volume)} onChange={(next) => update({ volume: next })} />
     </div>
   );
@@ -37,7 +37,7 @@ export function PlayerToolbar({ title, subtitle, backTo, backLabel, onOpenSettin
       <div className="flex min-w-0 items-center gap-2">
         <Button asChild variant="ghost" size="icon">
           <Link to={backTo} aria-label={backLabel}>
-            <ArrowLeft className="size-5" />
+            <ArrowLeftIcon className="size-5" />
           </Link>
         </Button>
         <div className="min-w-0">
@@ -49,11 +49,11 @@ export function PlayerToolbar({ title, subtitle, backTo, backLabel, onOpenSettin
       <div className="flex items-center justify-end gap-1">
         <VolumeControl className="mr-2 hidden w-36 items-center gap-2.5 md:flex" />
         <Button variant="ghost" size="icon" onClick={onOpenSettings} aria-label={t.player.settings}>
-          <Settings2 className="size-5" />
+          <SlidersIcon className="size-5" />
         </Button>
         {fullscreen.supported && (
           <Button variant="ghost" size="icon" onClick={fullscreen.toggle} aria-label={fullscreen.active ? t.player.exitFullscreen : t.player.fullscreen}>
-            {fullscreen.active ? <Minimize className="size-5" /> : <Maximize className="size-5" />}
+            {fullscreen.active ? <ExitFullscreenIcon className="size-5" /> : <FullscreenIcon className="size-5" />}
           </Button>
         )}
       </div>

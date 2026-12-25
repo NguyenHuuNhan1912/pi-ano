@@ -6,6 +6,7 @@ export default [
     route("songs", "routes/songs.tsx"),
     route("songs/:slug", "routes/song-detail.tsx"),
     route("categories/:slug", "routes/category.tsx"),
+    route("listen", "routes/listen.tsx"),
     route("favorites", "routes/favorites.tsx"),
     route("history", "routes/history.tsx"),
     route("settings", "routes/settings.tsx"),

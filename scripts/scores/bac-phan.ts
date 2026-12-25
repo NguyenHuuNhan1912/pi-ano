@@ -5,7 +5,7 @@ import { instrumental, type Score } from "../score.ts";
 // 106, 114, 118) are an octave higher, where the computer keys reach them.
 // The song is under copyright: get permission before publishing the app with it,
 // or delete this file, app/data/songs/bac-phan.json and
-// public/covers/bac-phan.svg, then rebuild.
+// public/covers/bac-phan.webp, then rebuild.
 
 const intro = {
   right: instrumental(`

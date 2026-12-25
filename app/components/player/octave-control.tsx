@@ -1,5 +1,5 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "~/components/ui/button";
+import { ChevronLeftIcon, ChevronRightIcon } from "~/components/ui/icons";
 import { MAX_BASE, MIN_BASE } from "~/features/piano/key-map";
 import { useKeyLayout } from "~/hooks/use-key-layout";
 import { useI18n } from "~/i18n";
@@ -16,13 +16,13 @@ export function OctaveControl({ onShift }: { onShift: (direction: 1 | -1) => voi
   return (
     <div className="flex items-center gap-1" role="group" aria-label={t.player.octave}>
       <Button variant="ghost" size="icon" className="size-9" disabled={base <= MIN_BASE} onClick={() => onShift(-1)} aria-label={t.player.octaveDown} title={`${t.player.octaveDown} (←)`}>
-        <ChevronLeft className="size-5" />
+        <ChevronLeftIcon className="size-6" />
       </Button>
       <span className="min-w-24 text-center max-sm:hidden text-[13px] font-medium tabular-nums text-soft">
         {t.player.range(pitchLabel(base, language), pitchLabel(base + span, language))}
       </span>
       <Button variant="ghost" size="icon" className="size-9" disabled={base >= MAX_BASE} onClick={() => onShift(1)} aria-label={t.player.octaveUp} title={`${t.player.octaveUp} (→)`}>
-        <ChevronRight className="size-5" />
+        <ChevronRightIcon className="size-6" />
       </Button>
     </div>
   );

@@ -1,0 +1,113 @@
+/* Small looping pictures of the three ways to play. Each one also reads
+   correctly standing still, which is how reduced motion shows it. */
+@property --score {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.art-white {
+  fill: var(--key-white);
+  stroke: var(--key-seam);
+}
+.art-black {
+  fill: var(--key-black);
+}
+.art-note.art-right {
+  fill: var(--hand-right);
+}
+.art-note.art-left {
+  fill: var(--hand-left);
+}
+.art-line {
+  fill: var(--line-strong);
+}
+
+.art-watch [data-key="4"] {
+  fill: var(--hand-right);
+}
+.art-watch .art-white {
+  transform-origin: top;
+  animation: art-press 4.8s ease-out infinite;
+  animation-delay: calc(var(--at) * 0.6s);
+}
+.art-watch [data-key="0"] { --at: 0; --play: var(--hand-left); }
+.art-watch [data-key="2"] { --at: 1; --play: var(--hand-right); }
+.art-watch [data-key="4"] { --at: 2; --play: var(--hand-right); }
+.art-watch [data-key="1"] { --at: 3; --play: var(--hand-left); }
+.art-watch [data-key="5"] { --at: 4; --play: var(--hand-right); }
+.art-watch [data-key="3"] { --at: 5; --play: var(--hand-right); }
+.art-watch [data-key="6"] { --at: 6; --play: var(--hand-right); }
+@keyframes art-press {
+  0%, 14%, 100% { fill: var(--key-white); transform: none; }
+  2%, 10% { fill: var(--play); transform: translateY(3px); }
+}
+
+.art-learn [data-key="5"] {
+  fill: color-mix(in oklab, var(--hand-right) 40%, var(--key-white));
+  animation: art-answer 5s ease-out infinite;
+}
+.art-waiting {
+  animation: art-wait 5s linear infinite;
+}
+.art-next {
+  animation: art-approach 5s linear infinite;
+}
+.art-ring {
+  fill: var(--hand-right);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: art-pulse 5s ease-out infinite;
+}
+/* 0-24% falls, 24-70% waits, 70-90% is played, then again. */
+@keyframes art-wait {
+  0% { transform: translateY(-120px); }
+  24%, 70% { transform: none; opacity: 1; fill: var(--hand-right); }
+  72% { fill: var(--note-hit); }
+  88% { transform: translateY(64px); opacity: 1; fill: var(--note-hit); }
+  90%, 100% { transform: translateY(66px); opacity: 0; }
+}
+@keyframes art-approach {
+  0% { transform: translateY(-120px); }
+  24%, 70% { transform: none; }
+  100% { transform: translateY(120px); }
+}
+@keyframes art-answer {
+  0%, 22% { fill: var(--key-white); }
+  26%, 69% { fill: color-mix(in oklab, var(--hand-right) 40%, var(--key-white)); transform: none; }
+  71%, 87% { fill: var(--note-hit); transform: translateY(3px); }
+  92%, 100% { fill: var(--key-white); transform: none; }
+}
+@keyframes art-pulse {
+  0%, 25%, 70%, 100% { transform: scale(0); }
+  30%, 44%, 58% { transform: scale(1); }
+  37%, 51%, 65% { transform: scale(0.65); }
+}
+
+.art-dial,
+.art-score {
+  fill: none;
+  stroke-width: 9;
+}
+.art-dial {
+  stroke: var(--line-strong);
+}
+.art-score {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  stroke-dasharray: calc(var(--score) * 1px) 100px;
+}
+.art-practice {
+  --score: 96;
+  animation: art-score 5s cubic-bezier(0.3, 0.7, 0.3, 1) infinite;
+}
+.art-number {
+  counter-reset: score var(--score);
+}
+.art-number::after {
+  content: counter(score) "%";
+}
+@keyframes art-score {
+  0% { --score: 0; }
+  60%, 100% { --score: 96; }
+}

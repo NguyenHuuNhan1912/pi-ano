@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "~/components/ui/button";
 import { Dialog } from "~/components/ui/dialog";
 import { useI18n } from "~/i18n";
+import { LANGUAGE_INFO } from "~/i18n/languages";
 
 interface SaveTakeProps {
   error: string | null;
@@ -11,7 +12,7 @@ interface SaveTakeProps {
 
 export function SaveTakeDialog({ error, onClose, onSave }: SaveTakeProps) {
   const { t, language } = useI18n();
-  const [title, setTitle] = useState(() => t.freePlay.defaultTitle(new Date().toLocaleDateString(language === "vi" ? "vi-VN" : "en-GB", { day: "numeric", month: "numeric" })));
+  const [title, setTitle] = useState(() => t.freePlay.defaultTitle(new Date().toLocaleDateString(LANGUAGE_INFO[language].locale, { day: "numeric", month: "numeric" })));
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (title.trim()) onSave(title.trim());

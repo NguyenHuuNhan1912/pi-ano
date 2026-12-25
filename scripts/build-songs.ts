@@ -1,11 +1,12 @@
 /**
  * npm run songs:build
  *
- * 1. Compiles scripts/scores/*.ts into app/data/songs/<slug>.json + a cover.
+ * 1. Compiles scripts/scores/*.ts into app/data/songs/<slug>.json. The cover is
+ *    public/covers/<slug>.webp when there is one, else an SVG drawn from the notes.
  * 2. Rebuilds app/data/songs/catalog.json from every song file in that folder,
  *    so hand-written JSON songs are picked up as well.
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { songSchema } from "../app/features/songs/song-schema.ts";
 import { renderCover } from "../app/features/songs/cover.ts";
@@ -15,6 +16,7 @@ import { barBeats, parseVoice, toPitch, type RawNote, type Score } from "./score
 const root = join(import.meta.dirname, "..");
 const songsDir = join(root, "app/data/songs");
 const scoresDir = join(root, "scripts/scores");
+const coverFile = (slug: string, type: "webp" | "svg") => join(root, "public/covers", `${slug}.${type}`);
 const round = (value: number) => Math.round(value * 1000) / 1000;
 
 /** One key cannot sound twice at once: end a note before its key is re-struck. */
@@ -51,7 +53,7 @@ function compile(score: Score) {
     title: score.title,
     artist: score.artist,
     description: score.description,
-    cover: `/covers/${score.slug}.svg`,
+    cover: `/covers/${score.slug}.${existsSync(coverFile(score.slug, "webp")) ? "webp" : "svg"}`,
     category: score.category,
     difficulty: score.difficulty,
     duration: round(bars * beatsPerBar * beat),
@@ -92,7 +94,8 @@ for (const file of readdirSync(scoresDir)) {
     const notes = song.notes.map((note) => `    ${JSON.stringify(note)}`).join(",\n");
     const json = JSON.stringify({ ...song, notes: [] }, null, 2).replace('"notes": []', `"notes": [\n${notes}\n  ]`);
     writeFileSync(join(songsDir, `${song.slug}.json`), `${json}\n`);
-    writeFileSync(join(root, "public/covers", `${song.slug}.svg`), cover);
+    if (song.cover.endsWith(".svg")) writeFileSync(coverFile(song.slug, "svg"), cover);
+    else rmSync(coverFile(song.slug, "svg"), { force: true });
     console.log(`${song.slug.padEnd(28)} ${String(song.totalNotes).padStart(4)} notes  ${Math.round(song.duration)}s`);
   } catch (error) {
     throw new Error(`${file}: ${error instanceof Error ? error.message : error}`);

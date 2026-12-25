@@ -1,15 +1,12 @@
 import { useMemo } from "react";
 import { usePreferences } from "~/stores/preferences-store";
-import { en } from "./en";
+import { getDictionary } from "./dictionaries";
 import { createFormatters } from "./format";
 import { localize, type Language, type LocalizedText } from "./localized";
-import { vi, type Messages } from "./vi";
-
-const MESSAGES: Record<Language, Messages> = { vi, en };
 
 function createI18n(language: Language) {
-  const t = MESSAGES[language];
-  return { t, language, text: (value: LocalizedText) => localize(value, language), ...createFormatters(language, t) };
+  const { messages: t, content } = getDictionary(language);
+  return { t, language, text: (value: LocalizedText) => localize(value, language, content), ...createFormatters(language, t) };
 }
 
 /** Messages, data text and formatters in the current language. */

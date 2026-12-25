@@ -8,7 +8,7 @@
       "vi": "Bản piano hai tay chép từ phổ nhạc: tay phải giữ giai điệu, tay trái rải hợp âm. Đoạn điệp khúc cuối lên nửa cung.",
       "en": "A two-hand piano version from the sheet: melody on the right, broken chords on the left. The last chorus moves up a semitone."
     },
-    "cover": "/covers/bac-phan.svg",
+    "cover": "/covers/bac-phan.webp",
     "category": "pop",
     "difficulty": "intermediate",
     "duration": 291.429,
@@ -115,7 +115,7 @@
       "vi": "Giai điệu tự sáng tác trên thang âm ngũ cung thường gặp trong dân ca Việt Nam. Thong thả như chuyến đò sang sông.",
       "en": "“Riverbank at Dusk”, an original melody on the five-note scale heard in Vietnamese folk songs. Unhurried, like a ferry crossing."
     },
-    "cover": "/covers/ben-song-chieu.svg",
+    "cover": "/covers/ben-song-chieu.webp",
     "category": "vietnamese",
     "difficulty": "beginner",
     "duration": 75.789,
@@ -163,7 +163,7 @@
       "vi": "Bản piano hai tay chép từ phổ nhạc. Tay phải có thêm hợp âm dưới giai điệu, nên tập giai điệu trước.",
       "en": "A two-hand piano version from sheet music. The right hand adds chords under the tune, so learn the tune first."
     },
-    "cover": "/covers/buong-doi-tay-nhau-ra.svg",
+    "cover": "/covers/buong-doi-tay-nhau-ra.webp",
     "category": "pop",
     "difficulty": "intermediate",
     "duration": 75.294,
@@ -219,7 +219,7 @@
       "vi": "Tám nốt trầm lặp lại từ đầu đến cuối, còn giai điệu nhanh dần từ nốt trắng đến nốt móc kép. Hãy học từng biến tấu một.",
       "en": "Eight bass notes repeat from start to finish while the melody grows from half notes to sixteenths. Learn it one variation at a time."
     },
-    "cover": "/covers/canon-in-d.svg",
+    "cover": "/covers/canon-in-d.webp",
     "category": "classical",
     "difficulty": "advanced",
     "duration": 96.667,
@@ -291,7 +291,7 @@
       "vi": "Bản piano hai tay theo phổ của Võ Hoài Nam. Tay phải nhiều nốt đảo phách, nên tập chậm trước.",
       "en": "A two-hand piano version from Võ Hoài Nam's sheet. The right hand is full of off-beat notes, so start slowly."
     },
-    "cover": "/covers/chung-ta-khong-thuoc-ve-nhau.svg",
+    "cover": "/covers/chung-ta-khong-thuoc-ve-nhau.webp",
     "category": "pop",
     "difficulty": "intermediate",
     "duration": 76.893,
@@ -350,7 +350,7 @@
       "vi": "Bản pop tự sáng tác trên bốn hợp âm quen thuộc của vô số bài hit. Tay phải vào lệch phách một chút, nên hãy đếm nhịp theo.",
       "en": "An original pop tune on the four chords behind a thousand hits. The right hand sings just off the beat, so count along."
     },
-    "cover": "/covers/city-after-rain.svg",
+    "cover": "/covers/city-after-rain.webp",
     "category": "pop",
     "difficulty": "intermediate",
     "duration": 80,
@@ -406,7 +406,7 @@
       "vi": "Chủ đề mở đầu và đoạn chen thứ nhất của bản Bagatelle giọng La thứ. Hai tay chuyền nhau một dòng nhạc nên ít khi cùng bận.",
       "en": "The opening theme and first episode of the Bagatelle in A minor. The hands pass one line back and forth, so they are rarely busy at the same time."
     },
-    "cover": "/covers/fur-elise.svg",
+    "cover": "/covers/fur-elise.webp",
     "category": "classical",
     "difficulty": "intermediate",
     "duration": 56.25,
@@ -473,7 +473,7 @@
       "vi": "Bản ballad thế kỷ 16 đung đưa nhẹ theo nhịp 6/8. Tay trái cuộn như sóng, giai điệu lướt bên trên.",
       "en": "A sixteenth-century ballad that rocks gently in six-eight. The left hand rolls like waves; the melody floats above it."
     },
-    "cover": "/covers/greensleeves.svg",
+    "cover": "/covers/greensleeves.webp",
     "category": "classical",
     "difficulty": "intermediate",
     "duration": 64.565,
@@ -521,6 +521,86 @@
     ]
   },
   {
+    "id": "i-love-you-3000",
+    "slug": "i-love-you-3000",
+    "title": "I Love You 3000",
+    "artist": "Stephanie Poetri",
+    "description": {
+      "vi": "Bản piano hai tay chép từ phổ nhạc, nhịp vừa phải. Tay trái lặp lại vài mẫu đệm, nên học tay trái trước sẽ nhanh thuộc.",
+      "en": "A two-hand piano version from the sheet, at an easy pace. The left hand repeats a few patterns, so learning it first pays off."
+    },
+    "cover": "/covers/i-love-you-3000.webp",
+    "category": "pop",
+    "difficulty": "intermediate",
+    "duration": 158.118,
+    "bpm": 85,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 714,
+    "sections": [
+      {
+        "name": {
+          "vi": "Dạo đầu",
+          "en": "Intro"
+        },
+        "startTime": 0,
+        "endTime": 11.294
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 11.294,
+        "endTime": 33.882
+      },
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "Verse"
+        },
+        "startTime": 33.882,
+        "endTime": 56.471
+      },
+      {
+        "name": {
+          "vi": "Dẫn vào điệp khúc",
+          "en": "Pre-chorus"
+        },
+        "startTime": 56.471,
+        "endTime": 79.059
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc 2",
+          "en": "Chorus 2"
+        },
+        "startTime": 79.059,
+        "endTime": 112.941
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc cuối",
+          "en": "Last chorus"
+        },
+        "startTime": 112.941,
+        "endTime": 135.529
+      },
+      {
+        "name": {
+          "vi": "Đoạn kết",
+          "en": "Ending"
+        },
+        "startTime": 135.529,
+        "endTime": 158.118
+      }
+    ]
+  },
+  {
     "id": "jingle-bells",
     "slug": "jingle-bells",
     "title": "Jingle Bells",
@@ -529,7 +609,7 @@
       "vi": "Ra đời năm 1857 mà đến giờ nghe vẫn khó ngồi yên. Phiên khúc và điệp khúc chỉ dựa trên ba thế bấm tay trái.",
       "en": "Written in 1857 and still impossible to sit still through. Verse and chorus over three steady bass shapes."
     },
-    "cover": "/covers/jingle-bells.svg",
+    "cover": "/covers/jingle-bells.webp",
     "category": "beginner",
     "difficulty": "beginner",
     "duration": 50.526,
@@ -561,6 +641,62 @@
     ]
   },
   {
+    "id": "luu-nien",
+    "slug": "luu-nien",
+    "title": "Lưu Niên",
+    "artist": "Jack - J97",
+    "description": {
+      "vi": "Bản ngắn 25 ô nhịp, giai điệu theo đúng phổ. Lời đầu thong thả, điệp khúc nhiều nốt nhanh nên hãy tập chậm trước.",
+      "en": "A short version, 25 bars, with the tune exactly as written. The verse is relaxed; the chorus has many quick notes, so start slowly."
+    },
+    "cover": "/covers/luu-nien.webp",
+    "category": "pop",
+    "difficulty": "intermediate",
+    "duration": 66.667,
+    "bpm": 90,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 309,
+    "sections": [
+      {
+        "name": {
+          "vi": "Dạo đầu",
+          "en": "Intro"
+        },
+        "startTime": 0,
+        "endTime": 2.667
+      },
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "Verse"
+        },
+        "startTime": 2.667,
+        "endTime": 24
+      },
+      {
+        "name": {
+          "vi": "Dẫn vào điệp khúc",
+          "en": "Pre-chorus"
+        },
+        "startTime": 24,
+        "endTime": 45.333
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 45.333,
+        "endTime": 66.667
+      }
+    ]
+  },
+  {
     "id": "nguoi-dung",
     "slug": "nguoi-dung",
     "title": "Người Dưng",
@@ -569,7 +705,7 @@
       "vi": "Bản piano hai tay theo phổ của DAT, dài và nhanh. Tập từng đoạn ở tốc độ chậm trước.",
       "en": "A two-hand piano version from DAT's sheet, long and fast. Learn it one section at a time, slowly."
     },
-    "cover": "/covers/nguoi-dung.svg",
+    "cover": "/covers/nguoi-dung.webp",
     "category": "pop",
     "difficulty": "advanced",
     "duration": 216,
@@ -649,6 +785,46 @@
     ]
   },
   {
+    "id": "noi-nay-co-anh",
+    "slug": "noi-nay-co-anh",
+    "title": "Nơi Này Có Anh",
+    "artist": "Sơn Tùng M-TP",
+    "description": {
+      "vi": "Phần mở đầu và những câu hát đầu, chép từ phổ nhạc. Tay trái rải đều từng nốt, hợp để tập phối hợp hai tay.",
+      "en": "The opening and the first lines, from the sheet. The left hand plays steady broken chords: good practice for using both hands together."
+    },
+    "cover": "/covers/noi-nay-co-anh.webp",
+    "category": "pop",
+    "difficulty": "intermediate",
+    "duration": 39.13,
+    "bpm": 92,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 200,
+    "sections": [
+      {
+        "name": {
+          "vi": "Dạo đầu",
+          "en": "Intro"
+        },
+        "startTime": 0,
+        "endTime": 23.478
+      },
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "Verse"
+        },
+        "startTime": 23.478,
+        "endTime": 39.13
+      }
+    ]
+  },
+  {
     "id": "ode-to-joy",
     "slug": "ode-to-joy",
     "title": "Ode to Joy",
@@ -657,7 +833,7 @@
       "vi": "Chủ đề trong Giao hưởng số 9. Giai điệu gần như chỉ đi từng bước liền kề, nên các ngón tay hiếm khi phải di chuyển xa.",
       "en": "The theme from the Ninth Symphony. The melody moves almost entirely by step, so your fingers rarely leave home."
     },
-    "cover": "/covers/ode-to-joy.svg",
+    "cover": "/covers/ode-to-joy.webp",
     "category": "classical",
     "difficulty": "beginner",
     "duration": 35.556,
@@ -708,7 +884,7 @@
       "vi": "Bản ballad tự sáng tác theo tinh thần nhạc kết phim anime: phiên khúc man mác, rồi điệp khúc mở ra như bầu trời đêm.",
       "en": "An original ballad in the spirit of an anime ending theme: a wistful verse, then a chorus that opens up like a night sky."
     },
-    "cover": "/covers/paper-lanterns.svg",
+    "cover": "/covers/paper-lanterns.webp",
     "category": "anime",
     "difficulty": "intermediate",
     "duration": 91.429,
@@ -764,7 +940,7 @@
       "vi": "Một mẫu hình, ba mươi lăm ô nhịp và đủ mọi sắc thái của hòa âm. Hãy giữ nhịp thật đều và để các hợp âm tự lên tiếng.",
       "en": "One figure, thirty-five bars, and every colour harmony has to offer. Keep it even and let the chords do the talking."
     },
-    "cover": "/covers/prelude-in-c.svg",
+    "cover": "/covers/prelude-in-c.webp",
     "category": "classical",
     "difficulty": "advanced",
     "duration": 121.739,
@@ -820,7 +996,7 @@
       "vi": "Giai điệu chép từ bản phổ, kèm phần đệm tay trái đơn giản do Pi-Ano soạn.",
       "en": "The melody follows the lead sheet, with a simple left hand arranged for Pi-Ano."
     },
-    "cover": "/covers/song-gio.svg",
+    "cover": "/covers/song-gio.webp",
     "category": "pop",
     "difficulty": "intermediate",
     "duration": 240,
@@ -927,7 +1103,7 @@
       "vi": "Bản nhạc phim tự sáng tác giọng Rê thứ. Chuỗi móc kép dâng dần dưới chủ đề chậm, cho đến khi chủ đề trở lại bằng quãng tám.",
       "en": "An original film cue in D minor. Rolling sixteenths build under a slow theme until it returns in full octaves."
     },
-    "cover": "/covers/the-last-horizon.svg",
+    "cover": "/covers/the-last-horizon.webp",
     "category": "movie-soundtracks",
     "difficulty": "advanced",
     "duration": 105,
@@ -994,7 +1170,7 @@
       "vi": "Sáu nốt, một thế tay và giai điệu bạn đã thuộc lòng. Không có bài đầu tiên nào hợp hơn.",
       "en": "Six notes, one hand position and a tune you already know by heart. The best first piece there is."
     },
-    "cover": "/covers/twinkle-twinkle.svg",
+    "cover": "/covers/twinkle-twinkle.webp",
     "category": "beginner",
     "difficulty": "beginner",
     "duration": 28.8,
@@ -1030,6 +1206,86 @@
         },
         "startTime": 19.2,
         "endTime": 28.8
+      }
+    ]
+  },
+  {
+    "id": "we-dont-talk-anymore",
+    "slug": "we-dont-talk-anymore",
+    "title": "We Don't Talk Anymore",
+    "artist": "Charlie Puth, Selena Gomez",
+    "description": {
+      "vi": "Bốn hợp âm lặp lại suốt bài nên tay trái rất dễ nhớ. Tay phải nhiều nốt đảo phách, hãy tập chậm câu điệp khúc trước.",
+      "en": "Four chords repeat all the way through, so the left hand is easy to remember. The right hand is full of off-beat notes: practise the chorus slowly first."
+    },
+    "cover": "/covers/we-dont-talk-anymore.webp",
+    "category": "pop",
+    "difficulty": "intermediate",
+    "duration": 196.8,
+    "bpm": 100,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 941,
+    "sections": [
+      {
+        "name": {
+          "vi": "Dạo đầu",
+          "en": "Intro"
+        },
+        "startTime": 0,
+        "endTime": 21.6
+      },
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "First verse"
+        },
+        "startTime": 21.6,
+        "endTime": 40.8
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 40.8,
+        "endTime": 79.2
+      },
+      {
+        "name": {
+          "vi": "Lời hai",
+          "en": "Second verse"
+        },
+        "startTime": 79.2,
+        "endTime": 98.4
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc 2",
+          "en": "Chorus 2"
+        },
+        "startTime": 98.4,
+        "endTime": 136.8
+      },
+      {
+        "name": {
+          "vi": "Đoạn chuyển",
+          "en": "Bridge"
+        },
+        "startTime": 136.8,
+        "endTime": 156
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc cuối",
+          "en": "Last chorus"
+        },
+        "startTime": 156,
+        "endTime": 196.8
       }
     ]
   }

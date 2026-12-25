@@ -7,7 +7,7 @@ import { localizedTextSchema } from "~/i18n/localized";
 import { instrumentIdSchema, type InstrumentId } from "~/services/storage-schema";
 import { usePreferences } from "~/stores/preferences-store";
 
-const instruments = z.array(z.object({ id: instrumentIdSchema, name: localizedTextSchema, description: localizedTextSchema })).parse(instrumentsJson);
+export const instruments = z.array(z.object({ id: instrumentIdSchema, name: localizedTextSchema, description: localizedTextSchema })).parse(instrumentsJson);
 
 export function InstrumentPicker() {
   const { t, text } = useI18n();

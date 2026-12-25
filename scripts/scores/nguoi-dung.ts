@@ -6,7 +6,7 @@ import { instrumental, type Score } from "../score.ts";
 // between 190 and 250; the whole song runs at 190 here.
 // The song is under copyright: get permission before publishing the app with it,
 // or delete this file, app/data/songs/nguoi-dung.json and
-// public/covers/nguoi-dung.svg, then rebuild.
+// public/covers/nguoi-dung.webp, then rebuild.
 
 const F = "F2:1 C3 F3 F2 | ~ C3 F3 F2 |";
 const G = "G2:1 D3 G3 G2 | ~ D3 G3 G2 |";

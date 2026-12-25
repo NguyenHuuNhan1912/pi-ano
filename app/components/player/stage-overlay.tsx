@@ -1,5 +1,5 @@
-import { Play } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { PlayIcon } from "~/components/ui/icons";
 import { useAudioStatus } from "~/features/audio/audio-store";
 import { useI18n } from "~/i18n";
 import type { PlaybackMode } from "~/services/storage-schema";
@@ -47,8 +47,8 @@ export function StageOverlay({ mode, onPlay }: { mode: PlaybackMode; onPlay: () 
               </div>
             ) : (
               <>
-                <button type="button" onClick={onPlay} aria-label={t.player.play} className="pointer-events-auto grid size-18 place-items-center rounded-full bg-accent text-on-accent shadow-lift transition-[scale,background-color] duration-200 hover:scale-105 active:scale-95">
-                  <Play className="size-8 translate-x-0.5 fill-current" aria-hidden />
+                <button type="button" onClick={onPlay} aria-label={t.player.play} className="pointer-events-auto grid size-18 place-items-center rounded-full bg-accent-fill text-on-accent shadow-lift transition-[scale,background-color] duration-200 hover:scale-105 active:scale-95">
+                  <PlayIcon className="size-8 translate-x-0.5" aria-hidden />
                 </button>
                 <p className="max-w-xs text-balance font-medium">{t.player.prompt[mode]}</p>
               </>

@@ -1,8 +1,8 @@
-import { Play } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import { Link } from "react-router";
 import { PianoStage } from "~/components/music/piano-roll/piano-stage";
 import { Button } from "~/components/ui/button";
+import { PlayIcon } from "~/components/ui/icons";
 import { HeroSource } from "~/features/home/hero-source";
 import { fitRange } from "~/features/piano/keyboard-layout";
 import { playerUrl } from "~/features/songs/player-url";
@@ -44,7 +44,7 @@ export function Hero() {
         <div className="mt-8 flex flex-wrap gap-3 *:pointer-events-auto">
           <Button asChild size="lg">
             <Link to={playerUrl(FIRST_SONG)}>
-              <Play className="size-5 fill-current" aria-hidden />
+              <PlayIcon className="size-5" aria-hidden />
               {t.home.start}
             </Link>
           </Button>

@@ -4,10 +4,10 @@ import type { KeyStateStore } from "~/features/piano/key-state-store";
 import { createKeyboardLayout } from "~/features/piano/keyboard-layout";
 import type { PianoNote, PianoSong } from "~/features/songs/song-schema";
 import { useI18n } from "~/i18n";
+import { useDarkTheme } from "~/hooks/use-dark-theme";
 import { useKeyLayout } from "~/hooks/use-key-layout";
 import { useElementSize } from "~/hooks/use-element-size";
 import { useMediaQuery, usePrefersReducedMotion } from "~/hooks/use-media-query";
-import { usePreferences } from "~/stores/preferences-store";
 import { cn } from "~/utils/cn";
 import { readPalette } from "./note-sprites";
 import { PianoRollRenderer, type StageRenderer } from "./piano-roll-renderer";
@@ -40,6 +40,8 @@ interface PianoStageProps {
   showFingers?: boolean;
   showHints?: boolean;
   showGrid?: boolean;
+  /** Narrowest white key before the keyboard scrolls; by default, wide enough to play on. */
+  minKeyWidth?: number;
   className?: string;
   keyboardClassName?: string;
   children?: ReactNode;
@@ -50,7 +52,7 @@ const MIN_KEY = 20;
 /** On touch screens, show the ten white keys of one window if fingers allow. */
 const touchKeyWidth = (width: number) => Math.min(42, Math.max(34, width / 10));
 
-export function PianoStage({ source, range, baseMidi, showLabels = false, showFingers = false, showHints = false, showGrid = true, className, keyboardClassName, children }: PianoStageProps) {
+export function PianoStage({ source, range, baseMidi, showLabels = false, showFingers = false, showHints = false, showGrid = true, minKeyWidth, className, keyboardClassName, children }: PianoStageProps) {
   const rollRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -65,10 +67,10 @@ export function PianoStage({ source, range, baseMidi, showLabels = false, showFi
   const touchOnly = useMediaQuery("(hover: none) and (pointer: coarse)");
   const coarse = useMediaQuery("(pointer: coarse)");
   const reducedMotion = usePrefersReducedMotion();
-  const theme = usePreferences((state) => state.theme);
+  const dark = useDarkTheme();
 
   const layout = useMemo(() => createKeyboardLayout(range.low, range.octaves), [range.low, range.octaves]);
-  const keyWidth = Math.max(coarse ? touchKeyWidth(width) : MIN_KEY, width / layout.whiteCount);
+  const keyWidth = Math.max(minKeyWidth ?? (coarse ? touchKeyWidth(width) : MIN_KEY), width / layout.whiteCount);
   const scrollable = width > 0 && keyWidth * layout.whiteCount > width + 1;
 
   useEffect(() => {
@@ -85,8 +87,14 @@ export function PianoStage({ source, range, baseMidi, showLabels = false, showFi
       lastPosition = position;
       dirty.current = renderer.draw(position, scrollX.current, playing, source.noteStates(), source.keyLabels(), source.emphasizes);
     };
-    request = requestAnimationFrame(loop);
+    // Scrolled out of view, there is nothing to draw. (Hidden tabs get no frames anyway.)
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(request);
+      if (entry.isIntersecting) request = requestAnimationFrame(loop);
+    });
+    observer.observe(canvasRef.current!);
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(request);
       rendererRef.current = null;
     };
@@ -107,7 +115,7 @@ export function PianoStage({ source, range, baseMidi, showLabels = false, showFi
       dirty.current = true;
     });
     return () => cancelAnimationFrame(request);
-  }, [source, theme]);
+  }, [source, dark]);
 
   useEffect(() => {
     if (!rendererRef.current) return;

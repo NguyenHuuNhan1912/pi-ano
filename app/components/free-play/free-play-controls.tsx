@@ -1,6 +1,6 @@
-import { Circle, Play, Save, Square, Timer } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "~/components/ui/button";
+import { MetronomeIcon, PlayIcon, RecordIcon, SaveIcon, StopIcon } from "~/components/ui/icons";
 import { Select } from "~/components/ui/select";
 import type { FreePlayController } from "~/features/free-play/free-play-controller";
 import { useI18n } from "~/i18n";
@@ -32,30 +32,30 @@ export function FreePlayControls({ controller, onRecord, onSave }: FreePlayContr
   return (
     <div className="flex items-center gap-2">
       <Button variant="ghost" size="icon" aria-pressed={metronome} aria-label={t.player.metronome} title={t.player.metronome} onClick={() => controller.setMetronome(!metronome)} className={cn(metronome && "bg-accent-subtle text-accent-ink hover:text-accent-ink")}>
-        <Timer className="size-5" />
+        <MetronomeIcon className="size-5" />
       </Button>
       {/* A take keeps one tempo, so it can't change half-way. */}
       {metronome && <Select label={t.player.speed} value={String(bpm)} options={TEMPOS} disabled={status !== "idle"} onChange={(value) => controller.setBpm(Number(value))} className="w-29" />}
       {status === "idle" ? (
         <Button variant="secondary" onClick={onRecord} aria-label={hasTake ? t.freePlay.recordAgain : t.freePlay.record} className={cn(hasTake && "max-sm:w-11 max-sm:px-0")}>
-          <Circle className="size-4 fill-danger text-danger" aria-hidden />
+          <RecordIcon className="size-4 text-danger" aria-hidden />
           <span className={cn(hasTake && "max-sm:hidden")}>{hasTake ? t.freePlay.recordAgain : t.freePlay.record}</span>
         </Button>
       ) : (
         <Button variant="secondary" onClick={() => controller.stop()} className={cn("min-w-28", recording && "border-danger/50")} aria-label={recording ? t.freePlay.stopRecording : t.freePlay.stopPlaying}>
-          <Square className={cn("size-4 fill-current", recording && "text-danger")} aria-hidden />
+          <StopIcon className={cn("size-4", recording && "text-danger")} aria-hidden />
           <Elapsed controller={controller} />
         </Button>
       )}
       {hasTake && status === "idle" && (
         <>
           <Button variant="secondary" onClick={() => void controller.playTake()} aria-label={t.freePlay.listen} className="max-sm:w-11 max-sm:px-0">
-            <Play className="size-4 fill-current" aria-hidden />
+            <PlayIcon className="size-4" aria-hidden />
             <span className="max-sm:hidden">{t.freePlay.listen}</span>
           </Button>
           {unsaved && (
             <Button onClick={onSave} aria-label={t.freePlay.save} className="max-sm:w-11 max-sm:px-0">
-              <Save className="size-4" aria-hidden />
+              <SaveIcon className="size-4" aria-hidden />
               <span className="max-sm:hidden">{t.freePlay.save}</span>
             </Button>
           )}

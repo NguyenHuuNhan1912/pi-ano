@@ -3,7 +3,7 @@ import { instrumental, pattern, type Score } from "../score.ts";
 // Transcribed from a two-page piano sheet, 32 bars, no repeats. The song is
 // under copyright: get permission before publishing the app with it, or delete
 // this file, app/data/songs/buong-doi-tay-nhau-ra.json and
-// public/covers/buong-doi-tay-nhau-ra.svg, then rebuild.
+// public/covers/buong-doi-tay-nhau-ra.webp, then rebuild.
 
 const intro = instrumental(`
   r:1 G5:.5 D5:1 G5:.5 B4 C5 | ~:1.5 G5:.5 A5 G5 B4 A4 | G4:1 G5:.5 D5:1 G5:.5 B4 C5 | ~:1.5 A4:.25 B4 C5:.5 B4 A4 G4 |

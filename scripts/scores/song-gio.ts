@@ -2,7 +2,7 @@ import { instrumental, pattern, type Score } from "../score.ts";
 
 // Melody transcribed from a lead sheet. The song is under copyright: get
 // permission before publishing the app with it, or delete this file,
-// app/data/songs/song-gio.json and public/covers/song-gio.svg, then rebuild.
+// app/data/songs/song-gio.json and public/covers/song-gio.webp, then rebuild.
 const intro = `${instrumental(`
   r:2 r:.5 D4 F4 G4 | A4 A4 A4 A4 A4 A4:.25 C5 D5:.5 A4 |
   G4:1 r:2 r:.5 C5:.125 D5 C5:.25 | G4:.5 G4 G4 G4 G4 D5:.25 C5 A4:.5 G4 |

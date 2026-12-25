@@ -1,7 +1,7 @@
-import { X } from "lucide-react";
 import { Dialog as Primitive } from "radix-ui";
 import type { ReactNode } from "react";
 import { Button } from "./button";
+import { CloseIcon } from "~/components/ui/icons";
 import { useI18n } from "~/i18n";
 import { cn } from "~/utils/cn";
 
@@ -40,7 +40,7 @@ export function Dialog({ open, onOpenChange, title, description, variant = "moda
             <Primitive.Title className="text-xl font-semibold tracking-tight">{title}</Primitive.Title>
             <Primitive.Close asChild>
               <Button variant="ghost" size="icon" className="-mr-2 -mt-2" aria-label={t.common.close}>
-                <X className="size-5" />
+                <CloseIcon className="size-5" />
               </Button>
             </Primitive.Close>
           </div>

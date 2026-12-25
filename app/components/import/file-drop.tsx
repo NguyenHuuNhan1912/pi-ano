@@ -1,12 +1,12 @@
-import { FileMusic, LoaderCircle } from "lucide-react";
 import { useState } from "react";
+import { ImportIcon, LoadingIcon } from "~/components/ui/icons";
 import { useI18n } from "~/i18n";
 import { cn } from "~/utils/cn";
 
 export function FileDrop({ busy, onFile }: { busy: boolean; onFile: (file: File) => void }) {
   const { t } = useI18n();
   const [over, setOver] = useState(false);
-  const Icon = busy ? LoaderCircle : FileMusic;
+  const Icon = busy ? LoadingIcon : ImportIcon;
   return (
     <label
       onDragOver={(event) => {

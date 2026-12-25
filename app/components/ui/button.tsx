@@ -4,11 +4,11 @@ import type { ComponentProps } from "react";
 import { cn } from "~/utils/cn";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap font-medium transition-[background-color,color,border-color,scale] duration-200 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-45 [&_svg]:shrink-0",
+  "inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap font-medium transition-[background-color,color,border-color,box-shadow,translate] duration-150 active:translate-y-0.5 disabled:pointer-events-none disabled:opacity-45 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "bg-accent text-on-accent hover:bg-accent-hover",
+        primary: "bg-accent-fill text-on-accent shadow-[inset_0_-3px_0_var(--accent-lip)] hover:bg-accent-fill-hover active:shadow-[inset_0_-1px_0_var(--accent-lip)]",
         secondary: "border border-line-strong bg-transparent text-fg hover:bg-hover",
         ghost: "text-soft hover:bg-hover hover:text-fg",
         danger: "border border-danger/40 text-danger hover:bg-danger/10",

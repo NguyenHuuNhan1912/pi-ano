@@ -1,8 +1,10 @@
 import { useState, type ReactNode } from "react";
 import { KeyLayoutRow } from "~/components/player/keyboard-size-row";
 import { InstrumentPicker } from "~/components/shared/instrument-picker";
+import { LanguageSelect } from "~/components/shared/language-select";
 import { Page } from "~/components/shared/page";
 import { PageHeading } from "~/components/shared/page-heading";
+import { ThemeSelect } from "~/components/shared/theme-select";
 import { Button } from "~/components/ui/button";
 import { Dialog } from "~/components/ui/dialog";
 import { Segmented } from "~/components/ui/segmented";
@@ -19,10 +21,6 @@ import { formatPercent } from "~/utils/format";
 export const meta = () => pageTitle(getI18n().t.nav.settings);
 
 const SPEED_OPTIONS = PLAYBACK_SPEEDS.map((speed) => ({ value: String(speed), label: `${speed}x` }));
-const LANGUAGE_OPTIONS = [
-  { value: "vi", label: "Tiếng Việt" },
-  { value: "en", label: "English" },
-] as const;
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -83,10 +81,10 @@ export default function Settings() {
       <PageHeading title={t.nav.settings} />
       <Group title={t.settings.appearance}>
         <Field label={t.settings.language}>
-          <Segmented label={t.settings.language} value={preferences.language} options={LANGUAGE_OPTIONS} onChange={(language) => update({ language })} />
+          <LanguageSelect />
         </Field>
         <Field label={t.settings.theme}>
-          <Segmented label={t.settings.theme} value={preferences.theme} options={(["dark", "light"] as const).map((value) => ({ value, label: t.settings[value] }))} onChange={(theme) => update({ theme })} />
+          <ThemeSelect />
         </Field>
       </Group>
       <Group title={t.settings.sound}>

@@ -3,7 +3,7 @@ import { instrumental, type Score } from "../score.ts";
 // Transcribed from a two-hand piano sheet arranged by Võ Hoài Nam, repeats
 // written out. The song is under copyright: get permission before publishing the
 // app with it, or delete this file, app/data/songs/chung-ta-khong-thuoc-ve-nhau.json
-// and public/covers/chung-ta-khong-thuoc-ve-nhau.svg, then rebuild.
+// and public/covers/chung-ta-khong-thuoc-ve-nhau.webp, then rebuild.
 
 const triplet = (a: string, b: string, c: string) => `${a}:.33333333 ${b} ${c}:.33333334`;
 
