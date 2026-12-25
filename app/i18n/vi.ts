@@ -276,6 +276,11 @@ export const vi = {
     next: "Bài tiếp theo",
     failed: "Không phát được. Kiểm tra kết nối mạng rồi thử lại.",
     otherInstruments: "Nghe bằng nhạc cụ khác",
+    recordedTitle: "Ghi xong rồi, tải về máy nhé?",
+    recordedHelp: (length: string) => `Bản ghi dài ${length}. Nghe thử trước nếu muốn. Không tải thì bản ghi sẽ mất.`,
+    download: "Tải xuống",
+    preparing: "Đang chuẩn bị bản ghi",
+    recordFailed: "Trình duyệt không ghi âm được. Hãy thử lại hoặc dùng trình duyệt khác.",
   },
   import: {
     button: "Nhập file MIDI",

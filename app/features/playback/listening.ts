@@ -103,6 +103,11 @@ export const listening = {
     else engine.play();
     useListeningStatus.setState({ status: engine.isPlaying ? "playing" : "paused" });
   },
+  pause() {
+    if (!engine) return stop();
+    engine.pause();
+    useListeningStatus.setState({ status: "paused" });
+  },
   /** Changes who plays without losing the place; the old sound goes on until the new one is ready. */
   async rearrange(arrangement: Arrangement) {
     if (!engine || !playing) return;

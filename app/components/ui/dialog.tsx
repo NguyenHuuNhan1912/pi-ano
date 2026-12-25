@@ -14,6 +14,8 @@ interface DialogProps {
   variant?: "modal" | "drawer";
   /** `wide` gives a modal room for reading. */
   size?: "normal" | "wide";
+  /** A click outside doesn't close it, for when closing loses something. */
+  persistent?: boolean;
   children: ReactNode;
 }
 
@@ -24,7 +26,7 @@ const PANEL = {
     "inset-y-0 right-0 w-[min(24rem,100vw)] border-l border-line p-6 data-[state=open]:animate-[drawer-in_300ms_cubic-bezier(0.2,0.8,0.2,1)] data-[state=closed]:animate-[drawer-out_200ms_ease-in_forwards]",
 };
 
-export function Dialog({ open, onOpenChange, title, description, variant = "modal", size = "normal", children }: DialogProps) {
+export function Dialog({ open, onOpenChange, title, description, variant = "modal", size = "normal", persistent, children }: DialogProps) {
   const { t } = useI18n();
   return (
     <Primitive.Root open={open} onOpenChange={onOpenChange}>
@@ -35,7 +37,7 @@ export function Dialog({ open, onOpenChange, title, description, variant = "moda
             variant === "modal" ? "bg-black/60 backdrop-blur-sm" : "bg-black/30",
           )}
         />
-        <Primitive.Content className={cn("fixed z-50 overflow-y-auto bg-elevated shadow-lift outline-none", PANEL[variant], variant === "modal" && (size === "wide" ? "w-[min(64rem,calc(100vw-2rem))]" : "w-[min(26rem,calc(100vw-2rem))]"))} {...(description ? {} : { "aria-describedby": undefined })}>
+        <Primitive.Content onInteractOutside={(event) => persistent && event.preventDefault()} className={cn("fixed z-50 overflow-y-auto bg-elevated shadow-lift outline-none", PANEL[variant], variant === "modal" && (size === "wide" ? "w-[min(64rem,calc(100vw-2rem))]" : "w-[min(26rem,calc(100vw-2rem))]"))} {...(description ? {} : { "aria-describedby": undefined })}>
           <div className="flex items-start justify-between gap-4">
             <Primitive.Title className="text-xl font-semibold tracking-tight">{title}</Primitive.Title>
             <Primitive.Close asChild>

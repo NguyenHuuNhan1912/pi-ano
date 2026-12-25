@@ -1,5 +1,117 @@
 [
   {
+    "id": "7-years",
+    "slug": "7-years",
+    "title": "7 Years",
+    "artist": "Lukas Graham",
+    "description": {
+      "vi": "Tay trái chỉ có bốn hợp âm lặp lại suốt bài. Tay phải nhiều nốt ngắn lấy đà trước phách, nghe đung đưa, nên tập chậm từng câu trước.",
+      "en": "The left hand is just four chords, over and over. The right hand has many short notes that swing into the beat, so practise it slowly, line by line."
+    },
+    "cover": "/covers/7-years.webp",
+    "category": "pop",
+    "difficulty": "intermediate",
+    "duration": 230,
+    "bpm": 120,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 1289,
+    "sections": [
+      {
+        "name": {
+          "vi": "Dạo đầu",
+          "en": "Intro"
+        },
+        "startTime": 0,
+        "endTime": 18
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 18,
+        "endTime": 34
+      },
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "Verse 1"
+        },
+        "startTime": 34,
+        "endTime": 50
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc 2",
+          "en": "Chorus 2"
+        },
+        "startTime": 50,
+        "endTime": 66
+      },
+      {
+        "name": {
+          "vi": "Lời hai",
+          "en": "Verse 2"
+        },
+        "startTime": 66,
+        "endTime": 82
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc 3",
+          "en": "Chorus 3"
+        },
+        "startTime": 82,
+        "endTime": 98
+      },
+      {
+        "name": {
+          "vi": "Lời ba",
+          "en": "Verse 3"
+        },
+        "startTime": 98,
+        "endTime": 114
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc 4",
+          "en": "Chorus 4"
+        },
+        "startTime": 114,
+        "endTime": 146
+      },
+      {
+        "name": {
+          "vi": "Lời bốn",
+          "en": "Verse 4"
+        },
+        "startTime": 146,
+        "endTime": 178
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc 5",
+          "en": "Chorus 5"
+        },
+        "startTime": 178,
+        "endTime": 210
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc cuối",
+          "en": "Last chorus"
+        },
+        "startTime": 210,
+        "endTime": 230
+      }
+    ]
+  },
+  {
     "id": "bac-phan",
     "slug": "bac-phan",
     "title": "Bạc Phận",
@@ -283,6 +395,150 @@
     ]
   },
   {
+    "id": "chung-ta-cua-hien-tai",
+    "slug": "chung-ta-cua-hien-tai",
+    "title": "Chúng Ta Của Hiện Tại",
+    "artist": "Sơn Tùng M-TP",
+    "description": {
+      "vi": "Bài chậm, giai điệu có nhiều nốt đảo phách. Đoạn điệp khúc hai tay đan nhau liên tục, nên tập riêng từng tay trước.",
+      "en": "A slow song with many off-beat notes. In the chorus the hands weave together all the time, so practise them separately first."
+    },
+    "cover": "/covers/chung-ta-cua-hien-tai.webp",
+    "category": "pop",
+    "difficulty": "intermediate",
+    "duration": 113.846,
+    "bpm": 78,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 464,
+    "sections": [
+      {
+        "name": {
+          "vi": "Dạo đầu",
+          "en": "Intro"
+        },
+        "startTime": 0,
+        "endTime": 24.615
+      },
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "First verse"
+        },
+        "startTime": 24.615,
+        "endTime": 49.231
+      },
+      {
+        "name": {
+          "vi": "Dẫn vào điệp khúc",
+          "en": "Pre-chorus"
+        },
+        "startTime": 49.231,
+        "endTime": 73.846
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 73.846,
+        "endTime": 98.462
+      },
+      {
+        "name": {
+          "vi": "Đoạn kết",
+          "en": "Ending"
+        },
+        "startTime": 98.462,
+        "endTime": 113.846
+      }
+    ]
+  },
+  {
+    "id": "chung-ta-cua-tuong-lai",
+    "slug": "chung-ta-cua-tuong-lai",
+    "title": "Chúng Ta Của Tương Lai",
+    "artist": "Sơn Tùng M-TP",
+    "description": {
+      "vi": "Cả bài đi trên năm hợp âm. Tay phải chỉ một nốt mỗi lúc, chú ý đoạn đọc nhanh có chùm ba.",
+      "en": "The whole song moves through five chords. The right hand plays one note at a time; watch the triplets in the fast spoken part."
+    },
+    "cover": "/covers/chung-ta-cua-tuong-lai.webp",
+    "category": "pop",
+    "difficulty": "intermediate",
+    "duration": 195.616,
+    "bpm": 146,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 1202,
+    "sections": [
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "First verse"
+        },
+        "startTime": 0,
+        "endTime": 27.945
+      },
+      {
+        "name": {
+          "vi": "Dẫn vào điệp khúc",
+          "en": "Pre-chorus"
+        },
+        "startTime": 27.945,
+        "endTime": 50.959
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 50.959,
+        "endTime": 82.192
+      },
+      {
+        "name": {
+          "vi": "Lời hai",
+          "en": "Second verse"
+        },
+        "startTime": 82.192,
+        "endTime": 110.137
+      },
+      {
+        "name": {
+          "vi": "Dẫn vào điệp khúc",
+          "en": "Pre-chorus"
+        },
+        "startTime": 110.137,
+        "endTime": 133.151
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc 2",
+          "en": "Chorus 2"
+        },
+        "startTime": 133.151,
+        "endTime": 164.384
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc cuối",
+          "en": "Last chorus"
+        },
+        "startTime": 164.384,
+        "endTime": 195.616
+      }
+    ]
+  },
+  {
     "id": "chung-ta-khong-thuoc-ve-nhau",
     "slug": "chung-ta-khong-thuoc-ve-nhau",
     "title": "Chúng Ta Không Thuộc Về Nhau",
@@ -394,6 +650,238 @@
         },
         "startTime": 60,
         "endTime": 80
+      }
+    ]
+  },
+  {
+    "id": "con-mua-ngang-qua",
+    "slug": "con-mua-ngang-qua",
+    "title": "Cơn Mưa Ngang Qua",
+    "artist": "Sơn Tùng M-TP",
+    "description": {
+      "vi": "Bản piano hai tay đầy đủ, dài và nhiều nốt đôi. Tay trái rải hợp âm đều đặn, hãy tập đoạn điệp khúc trước.",
+      "en": "A full two-hand version, long and with many double notes. The left hand rolls its chords steadily; start with the chorus."
+    },
+    "cover": "/covers/con-mua-ngang-qua.webp",
+    "category": "pop",
+    "difficulty": "advanced",
+    "duration": 223.729,
+    "bpm": 118,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 1589,
+    "sections": [
+      {
+        "name": {
+          "vi": "Dạo đầu",
+          "en": "Intro"
+        },
+        "startTime": 0,
+        "endTime": 8.136
+      },
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "First verse"
+        },
+        "startTime": 8.136,
+        "endTime": 48.814
+      },
+      {
+        "name": {
+          "vi": "Dẫn vào điệp khúc",
+          "en": "Pre-chorus"
+        },
+        "startTime": 48.814,
+        "endTime": 65.085
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 65.085,
+        "endTime": 83.39
+      },
+      {
+        "name": {
+          "vi": "Gian tấu",
+          "en": "Interlude"
+        },
+        "startTime": 83.39,
+        "endTime": 91.525
+      },
+      {
+        "name": {
+          "vi": "Lời hai",
+          "en": "Second verse"
+        },
+        "startTime": 91.525,
+        "endTime": 124.068
+      },
+      {
+        "name": {
+          "vi": "Dẫn vào điệp khúc",
+          "en": "Pre-chorus"
+        },
+        "startTime": 124.068,
+        "endTime": 140.339
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc 2",
+          "en": "Chorus 2"
+        },
+        "startTime": 140.339,
+        "endTime": 158.644
+      },
+      {
+        "name": {
+          "vi": "Đoạn chuyển",
+          "en": "Bridge"
+        },
+        "startTime": 158.644,
+        "endTime": 205.424
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc cuối",
+          "en": "Last chorus"
+        },
+        "startTime": 205.424,
+        "endTime": 223.729
+      }
+    ]
+  },
+  {
+    "id": "dom-dom",
+    "slug": "dom-dom",
+    "title": "Đom Đóm",
+    "artist": "Jack - J97",
+    "description": {
+      "vi": "Tay trái rải hợp âm đều từng phách nên dễ theo. Điệp khúc cuối nâng tông, nhiều phím đen hơn, hãy tập riêng đoạn đó.",
+      "en": "The left hand rolls its chords one note per beat, so it is easy to follow. The last chorus moves up to a new key with more black keys; practise that part on its own."
+    },
+    "cover": "/covers/dom-dom.webp",
+    "category": "pop",
+    "difficulty": "intermediate",
+    "duration": 274.909,
+    "bpm": 110,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 1084,
+    "sections": [
+      {
+        "name": {
+          "vi": "Dạo đầu",
+          "en": "Intro"
+        },
+        "startTime": 0,
+        "endTime": 28.364
+      },
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "First verse"
+        },
+        "startTime": 28.364,
+        "endTime": 63.273
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 63.273,
+        "endTime": 96
+      },
+      {
+        "name": {
+          "vi": "Gian tấu",
+          "en": "Interlude"
+        },
+        "startTime": 96,
+        "endTime": 133.091
+      },
+      {
+        "name": {
+          "vi": "Lời hai",
+          "en": "Second verse"
+        },
+        "startTime": 133.091,
+        "endTime": 168
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc 2",
+          "en": "Chorus 2"
+        },
+        "startTime": 168,
+        "endTime": 200.727
+      },
+      {
+        "name": {
+          "vi": "Đoạn chuyển",
+          "en": "Bridge"
+        },
+        "startTime": 200.727,
+        "endTime": 237.818
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc cuối",
+          "en": "Last chorus"
+        },
+        "startTime": 237.818,
+        "endTime": 274.909
+      }
+    ]
+  },
+  {
+    "id": "dung-lam-trai-tim-anh-dau",
+    "slug": "dung-lam-trai-tim-anh-dau",
+    "title": "Đừng Làm Trái Tim Anh Đau",
+    "artist": "Sơn Tùng M-TP",
+    "description": {
+      "vi": "Trích đoạn điệp khúc, ngắn và dễ nhớ. Tay phải mỗi lúc chỉ một nốt, hợp để tập ghép hai tay.",
+      "en": "The chorus only, short and easy to remember. The right hand plays one note at a time, good for putting two hands together."
+    },
+    "cover": "/covers/dung-lam-trai-tim-anh-dau.webp",
+    "category": "pop",
+    "difficulty": "beginner",
+    "duration": 40.32,
+    "bpm": 125,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 221,
+    "sections": [
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 0,
+        "endTime": 21.12
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc 2",
+          "en": "Chorus 2"
+        },
+        "startTime": 21.12,
+        "endTime": 40.32
       }
     ]
   },
@@ -517,6 +1005,102 @@
         },
         "startTime": 48.913,
         "endTime": 64.565
+      }
+    ]
+  },
+  {
+    "id": "hoa-hai-duong",
+    "slug": "hoa-hai-duong",
+    "title": "Hoa Hải Đường",
+    "artist": "Jack - J97",
+    "description": {
+      "vi": "Bản piano hai tay đầy đủ. Tay trái rải hợp âm nhẹ nhàng, còn điệp khúc của tay phải có nhiều nốt nhanh nên hãy tập chậm trước.",
+      "en": "The full two-hand version. The left hand rolls its chords gently, while the chorus has many quick notes in the right hand, so take it slowly at first."
+    },
+    "cover": "/covers/hoa-hai-duong.webp",
+    "category": "pop",
+    "difficulty": "intermediate",
+    "duration": 174.783,
+    "bpm": 92,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 837,
+    "sections": [
+      {
+        "name": {
+          "vi": "Dạo đầu",
+          "en": "Intro"
+        },
+        "startTime": 0,
+        "endTime": 20.87
+      },
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "First verse"
+        },
+        "startTime": 20.87,
+        "endTime": 41.739
+      },
+      {
+        "name": {
+          "vi": "Dẫn vào điệp khúc",
+          "en": "Pre-chorus"
+        },
+        "startTime": 41.739,
+        "endTime": 60
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 60,
+        "endTime": 80.87
+      },
+      {
+        "name": {
+          "vi": "Lời hai",
+          "en": "Second verse"
+        },
+        "startTime": 80.87,
+        "endTime": 104.348
+      },
+      {
+        "name": {
+          "vi": "Đoạn chuyển",
+          "en": "Bridge"
+        },
+        "startTime": 104.348,
+        "endTime": 122.609
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc 2",
+          "en": "Chorus 2"
+        },
+        "startTime": 122.609,
+        "endTime": 143.478
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc cuối",
+          "en": "Last chorus"
+        },
+        "startTime": 143.478,
+        "endTime": 164.348
+      },
+      {
+        "name": {
+          "vi": "Đoạn kết",
+          "en": "Ending"
+        },
+        "startTime": 164.348,
+        "endTime": 174.783
       }
     ]
   },
@@ -693,6 +1277,102 @@
         },
         "startTime": 45.333,
         "endTime": 66.667
+      }
+    ]
+  },
+  {
+    "id": "nang-am-xa-dan",
+    "slug": "nang-am-xa-dan",
+    "title": "Nắng Ấm Xa Dần",
+    "artist": "Sơn Tùng M-TP",
+    "description": {
+      "vi": "Tay trái rải bốn hợp âm lặp lại từ đầu đến cuối. Thuộc bốn ô nhịp đầu của tay trái là gần như thuộc cả bài.",
+      "en": "The left hand rolls the same four chords from start to finish. Learn its first four bars and you nearly have the whole song."
+    },
+    "cover": "/covers/nang-am-xa-dan.webp",
+    "category": "pop",
+    "difficulty": "intermediate",
+    "duration": 189.027,
+    "bpm": 113,
+    "timeSignature": [
+      4,
+      4
+    ],
+    "featured": false,
+    "popular": true,
+    "totalNotes": 1034,
+    "sections": [
+      {
+        "name": {
+          "vi": "Dạo đầu",
+          "en": "Intro"
+        },
+        "startTime": 0,
+        "endTime": 33.982
+      },
+      {
+        "name": {
+          "vi": "Lời một",
+          "en": "First verse"
+        },
+        "startTime": 33.982,
+        "endTime": 50.973
+      },
+      {
+        "name": {
+          "vi": "Dẫn vào điệp khúc",
+          "en": "Pre-chorus"
+        },
+        "startTime": 50.973,
+        "endTime": 67.965
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc",
+          "en": "Chorus"
+        },
+        "startTime": 67.965,
+        "endTime": 84.956
+      },
+      {
+        "name": {
+          "vi": "Gian tấu",
+          "en": "Interlude"
+        },
+        "startTime": 84.956,
+        "endTime": 101.947
+      },
+      {
+        "name": {
+          "vi": "Lời hai",
+          "en": "Second verse"
+        },
+        "startTime": 101.947,
+        "endTime": 118.938
+      },
+      {
+        "name": {
+          "vi": "Dẫn vào điệp khúc",
+          "en": "Pre-chorus"
+        },
+        "startTime": 118.938,
+        "endTime": 135.929
+      },
+      {
+        "name": {
+          "vi": "Điệp khúc 2",
+          "en": "Chorus 2"
+        },
+        "startTime": 135.929,
+        "endTime": 169.912
+      },
+      {
+        "name": {
+          "vi": "Đoạn kết",
+          "en": "Ending"
+        },
+        "startTime": 169.912,
+        "endTime": 189.027
       }
     ]
   },

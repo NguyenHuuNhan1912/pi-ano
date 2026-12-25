@@ -4,7 +4,7 @@
  *   "C4:1 E4 G4:.5 | C4+E4+G4:2 r:2 |"
  *
  * - `pitch:beats`, where a beat is a quarter note; the length carries over to
- *   the following tokens until it changes.
+ *   the following tokens until it changes. Triplets are fractions: `C4:1/3`.
  * - `+` stacks pitches into a chord, `r` is a rest.
  * - `~` ties: it holds the previous notes for longer, also across a bar line.
  * - `_` before a pitch: no syllable of its own (a slur, or not sung at all).
@@ -81,7 +81,10 @@ export function parseVoice(voice: Voice, beatsPerBar: number): { notes: RawNote[
     let cursor = 0;
     for (const token of bar.split(/\s+/)) {
       const [pitches, length] = token.split(":");
-      if (length) beats = Number(length);
+      if (length) {
+        const [count, parts = "1"] = length.split("/");
+        beats = Number(count) / Number(parts);
+      }
       if (!(beats > 0)) throw new Error(`Invalid length in "${token}"`);
       if (pitches === "~") {
         if (!held.length) throw new Error(`Nothing to tie in bar ${index + 1}`);

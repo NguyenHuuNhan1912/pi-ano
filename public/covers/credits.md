@@ -6,7 +6,7 @@ All images are cropped to a square and compressed.
 
 Under copyright, for private use only. Replace them before the app is made public.
 
-bac-phan, buong-doi-tay-nhau-ra, chung-ta-khong-thuoc-ve-nhau, i-love-you-3000, nguoi-dung, noi-nay-co-anh, luu-nien, song-gio, we-dont-talk-anymore
+bac-phan, buong-doi-tay-nhau-ra, chung-ta-cua-hien-tai, chung-ta-cua-tuong-lai, chung-ta-khong-thuoc-ve-nhau, con-mua-ngang-qua, dom-dom, dung-lam-trai-tim-anh-dau, hoa-hai-duong, i-love-you-3000, nang-am-xa-dan, nguoi-dung, noi-nay-co-anh, luu-nien, song-gio, we-dont-talk-anymore
 
 ## Free images
 
@@ -21,3 +21,4 @@ bac-phan, buong-doi-tay-nhau-ra, chung-ta-khong-thuoc-ve-nhau, i-love-you-3000, 
 - paper-lanterns: [Red lanterns](https://www.flickr.com/photos/103414654@N05/10063568064), Yuri Samoilov Photo, CC BY 2.0
 - the-last-horizon: [Sea and Rocks](https://www.flickr.com/photos/53986933@N00/5856501325), snowpeak, CC BY 2.0
 - jingle-bells: [DSC_8158](https://www.flickr.com/photos/78833582@N00/3167586097), Jim Sorbie, CC BY 2.0
+- 7-years: [Seven candles on a cake](https://commons.wikimedia.org/wiki/File:Seven_candles_on_a_cake.jpg), Flickr user Aih, one candle added by Ashaio, CC BY-SA 4.0 (cropped)

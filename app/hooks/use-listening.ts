@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import { bandIdSchema, wantsBacking, type BandId } from "~/features/audio/band";
 import { listening, useListeningStatus, type Arrangement } from "~/features/playback/listening";
+import { recording } from "~/features/recording/recording";
 import { songService } from "~/features/songs/song-service";
 import type { SongMeta } from "~/features/songs/song-schema";
 import { useImportedSongs } from "~/stores/imported-songs-store";
@@ -42,12 +43,13 @@ export function useListening() {
   const next = neighbour(1);
 
   useEffect(() => {
-    listening.onEnded = () => next?.();
+    listening.onEnded = () => (recording.isActive() ? void recording.finish() : next?.());
   });
   useEffect(
     () => () => {
       listening.onEnded = () => {};
       listening.stop();
+      recording.discard();
     },
     [],
   );
@@ -74,6 +76,11 @@ export function useListening() {
       if (status === "idle") return;
       if (listening.isReady()) void listening.rearrange(arrange(instrument, on));
       else void listening.start(song.slug, arrange(instrument, on));
+    },
+    record() {
+      void recording.start(song.slug);
+      if (status === "idle") void listening.start(song.slug, arrangement);
+      else if (status === "paused") listening.toggle(song.slug, arrangement);
     },
     seek: (position: number) => listening.seek(song.slug, arrangement, position),
   };

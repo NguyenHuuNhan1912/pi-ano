@@ -1,3 +1,4 @@
+import { InstrumentSelect } from "~/components/shared/instrument-picker";
 import { Button } from "~/components/ui/button";
 import { LettersIcon } from "~/components/ui/icons";
 import { Segmented } from "~/components/ui/segmented";
@@ -63,6 +64,7 @@ export function PracticeBar({ mode, hands, sections, onMode, onHands, onRange, o
           onRange(section ? { start: section.startTime, end: section.endTime } : null);
         }}
       />
+      <InstrumentSelect className="max-w-48" />
       <Button variant="secondary" size="sm" className="h-10" onClick={onSheet}>
         <LettersIcon className="size-4" aria-hidden />
         {t.sheet.open}

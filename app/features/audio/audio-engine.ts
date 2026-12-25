@@ -12,6 +12,8 @@ interface Graph {
   /** Notes go here; feeds the dry path and the reverb. */
   input: GainNode;
   clicks: GainNode;
+  /** Everything heard, before the volume control. */
+  mix: InstanceType<ToneModule["Gain"]>;
   master: InstanceType<ToneModule["Gain"]>;
 }
 
@@ -31,6 +33,7 @@ class AudioEngine {
   private instrument: InstrumentId = "grand-piano";
   private volume = 0.8;
   private tickListeners = new Set<() => void>();
+  private recordingOutput: MediaStreamAudioDestinationNode | null = null;
   private clockOffset: number | null = null;
 
   /** Call from a user gesture. Safe to call repeatedly. */
@@ -105,6 +108,17 @@ class AudioEngine {
     return { release: cancel, cancel };
   }
 
+  /** What is played, as a stream to record. The volume control doesn't affect it. */
+  async recordingStream(): Promise<MediaStream> {
+    await this.unlock();
+    const { tone, context, mix } = this.graph!;
+    if (!this.recordingOutput) {
+      this.recordingOutput = context.createMediaStreamDestination();
+      tone.connect(mix.connect(new tone.Limiter(-1)), this.recordingOutput);
+    }
+    return this.recordingOutput.stream;
+  }
+
   setVolume(volume: number) {
     this.volume = volume;
     // Squared, so the slider follows perceived loudness.
@@ -132,17 +146,18 @@ class AudioEngine {
 
     const limiter = new tone.Limiter(-1).toDestination();
     const master = new tone.Gain(this.volume ** 2).connect(limiter);
+    const mix = new tone.Gain(1).connect(master);
     const reverb = new tone.Reverb({ decay: 2.4, preDelay: 0.02, wet: 1 });
     const send = new tone.Gain(0.16).connect(reverb);
-    reverb.connect(master);
-    tone.connect(input, master);
+    reverb.connect(mix);
+    tone.connect(input, mix);
     tone.connect(input, send);
-    tone.connect(clicks, master);
+    tone.connect(clicks, mix);
 
     tone.getContext().on("tick", () => {
       for (const listener of this.tickListeners) listener();
     });
-    this.graph = { tone, context, input, clicks, master };
+    this.graph = { tone, context, input, clicks, mix, master };
     return this.graph;
   }
 

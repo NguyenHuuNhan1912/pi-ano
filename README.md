@@ -59,6 +59,7 @@ The **Nhập file MIDI / Import MIDI file** button on the Songs page turns a `.m
 - Piano samples: [Salamander Grand Piano V3](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Instruments on the listening page: [FluidR3 GM](https://github.com/gleitz/midi-js-soundfonts) by Frank Wen, rendered by Benjamin Gleitzman, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Bamboo flute: [SP-Bamboo-Flute](https://github.com/NeoSoundFonts/SP-Bamboo-Flute) by Simone Piervergili (CC0), retuned, cleaned and looped for this app.
+- MP3 encoding of recordings: [lamejs](https://github.com/gideonstele/lamejs) (LGPL-3.0).
 - Songs are public-domain works in simplified arrangements, or originals written for this app.
 - Exception: "Sóng Gió", "Bạc Phận" (Jack, K-ICM), "Người Dưng" (Jack - J97), "Chúng Ta Không Thuộc Về Nhau" and "Buông Đôi Tay Nhau Ra" (Sơn Tùng M-TP) are under copyright and included for personal practice. Get permission or remove them before publishing the app; `song-gio.ts`, `bac-phan.ts`, `nguoi-dung.ts`, `chung-ta-khong-thuoc-ve-nhau.ts` and `buong-doi-tay-nhau-ra.ts` in `scripts/scores` list the files.
 

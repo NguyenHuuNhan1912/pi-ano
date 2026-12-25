@@ -4,6 +4,7 @@ import { Button } from "~/components/ui/button";
 import { ChevronLeftIcon, ChevronRightIcon, LoadingIcon, PauseIcon, PlayIcon } from "~/components/ui/icons";
 import type { SongMeta } from "~/features/songs/song-schema";
 import { useI18n } from "~/i18n";
+import { RecordButton } from "./record-button";
 
 interface ListenBarProps {
   song: SongMeta;
@@ -15,14 +16,15 @@ interface ListenBarProps {
   onNext?: () => void;
   getPosition: () => number;
   onSeek: (position: number) => void;
+  onRecord: () => void;
 }
 
 /** What is playing, always within reach at the bottom of the page. */
-export function ListenBar({ song, instrumentName, playing, loading, onToggle, onPrevious, onNext, getPosition, onSeek }: ListenBarProps) {
+export function ListenBar({ song, instrumentName, playing, loading, onToggle, onPrevious, onNext, getPosition, onSeek, onRecord }: ListenBarProps) {
   const { t, text } = useI18n();
   return (
     <section aria-label={t.listen.nowPlaying} className="sticky bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-panel md:bottom-0">
-      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-4 pb-1.5 pt-3 sm:px-8 md:grid-cols-[minmax(0,15rem)_auto_minmax(0,1fr)] md:gap-x-6 md:py-3.5 xl:grid-cols-[minmax(0,17rem)_auto_minmax(0,1fr)_9rem]">
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-4 pb-2.5 pt-3 sm:px-8 md:grid-cols-[minmax(0,15rem)_auto_minmax(0,1fr)] md:gap-x-6 md:py-3.5 xl:grid-cols-[minmax(0,17rem)_auto_minmax(0,1fr)_9rem]">
         <div className="flex min-w-0 items-center gap-3">
           <img src={song.cover} alt="" width={52} height={52} className="size-13 shrink-0 rounded-md object-cover" />
           <div className="min-w-0">
@@ -41,7 +43,10 @@ export function ListenBar({ song, instrumentName, playing, loading, onToggle, on
             <ChevronRightIcon className="size-6" />
           </Button>
         </div>
-        <PlaybackProgress className="max-md:col-span-2" duration={song.duration} sections={song.sections} getPosition={getPosition} onSeek={onSeek} />
+        <div className="flex min-w-0 items-center gap-3 max-md:col-span-2 max-md:mt-1.5 md:gap-5">
+          <PlaybackProgress className="min-w-0 flex-1" duration={song.duration} sections={song.sections} getPosition={getPosition} onSeek={onSeek} />
+          <RecordButton onStart={onRecord} />
+        </div>
         <VolumeControl className="hidden items-center gap-2.5 xl:flex" />
       </div>
     </section>

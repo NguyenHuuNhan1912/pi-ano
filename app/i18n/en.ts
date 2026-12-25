@@ -279,6 +279,11 @@ export const en: Messages = {
     next: "Next song",
     failed: "That couldn't be played. Check your connection and try again.",
     otherInstruments: "Hear it on other instruments",
+    recordedTitle: "All recorded. Download it?",
+    recordedHelp: (length: string) => `It's ${length} long. Have a listen first if you like. If you don't download it, it will be gone.`,
+    download: "Download",
+    preparing: "Preparing your recording",
+    recordFailed: "Your browser couldn't record. Try again, or use another browser.",
   },
   import: {
     button: "Import MIDI file",
